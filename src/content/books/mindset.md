@@ -11,36 +11,30 @@ date: 2026-12-13
 draft: true
 ---
 
-Ever met someone who's brilliant on paper but falls apart after one bad result? And someone else, less gifted maybe, who just keeps getting better? As a Chartered Accountant, I've seen both, in exam halls, in audit teams and in boardrooms. This book explains the difference with one simple idea: what you believe about your own ability. Here are 10 lessons from it, and how I see each one in my work.
+Ever met someone who's brilliant on paper but falls apart after one bad result? And someone else, less gifted maybe, who just keeps getting better? As a Chartered Accountant, I've seen both, in exam halls, in audit teams and in boardrooms. This book explains the difference with one simple idea: what you believe about your own ability. Here are the lessons that stayed with me, and how I see each one in my work.
 
 ### 1. There are two mindsets
 With a fixed mindset, you believe your intelligence and talent are set at birth. So every task becomes a test of how smart you are. With a growth mindset, you believe ability can be developed through effort, good strategies and help from others. So every task becomes a chance to get better. And as it turns out, which one you hold changes how you handle almost everything.
 
 ### 2. Failing is something you did
-A fixed mindset turns "I failed" into "I am a failure". One bad result becomes a label you carry around. A growth mindset lets the failure sting and then asks what it can teach you. The CA course has some of the toughest pass rates around, so I've seen plenty of failed attempts, including among people who went on to do really well. The ones who made it treated a failed paper as feedback on how they'd prepared.
+A fixed mindset turns "I failed" into "I am a failure". Dweck calls it the somebody-nobody trap: win and I'm somebody, lose and I'm nobody. A growth mindset lets the failure sting and then asks what it can teach you. The CA course has some of the toughest pass rates around, so I've seen plenty of failed attempts, including among people who went on to do really well. The ones who made it treated a failed paper as feedback on how they'd prepared.
 
 ### 3. Effort is how ability grows
-In a fixed mindset, needing to work hard feels like proof you're not talented enough. So people avoid effort to protect their image. In a growth mindset, effort is simply how you get good at things. Even the people we call geniuses put in years of practice. Nobody is born knowing how to read a set of financial statements. It's a skill you build, one file at a time.
+In a fixed mindset, needing to work hard feels like proof you're not talented enough. In a growth mindset, effort is simply how you get good at things. And a test result is only a snapshot of where you stand today. It can't tell you where you'll end up. Nobody is born knowing how to read a set of financial statements. It's a skill you build, one file at a time.
 
-### 4. A score shows where you stand today
-A test result, a grade or an appraisal is a snapshot of where you are right now. It can't tell you where you'll end up. Dweck shows that people with a growth mindset look for the principles behind what they're learning, and less at what will be on the exam. That's the difference I notice between someone who memorises accounting standards and someone who understands why each standard exists. The second person keeps growing long after the exams are over.
+### 4. Praise the process, and go easy on labels
+In one of Dweck's studies, children were praised either for being smart or for working hard. The "smart" group started avoiding hard problems, because failing might prove they weren't smart after all. The "hard-working" group went for the harder problems and kept improving. Labels work the same way. Call someone "the brilliant one" and they become scared of losing the title. So when I review a junior's work, I try to praise how they approached it: the way they tested a balance, the question they thought to ask.
 
-### 5. Praise the process
-In one of Dweck's studies, children were praised either for being smart or for working hard. The "smart" group started avoiding hard problems, because failing might prove they weren't smart after all. The "hard-working" group went for the harder problems and kept improving. So when I review a junior's work, I try to praise how they approached it: the way they tested a balance, the question they thought to ask. Calling someone "a natural" can make them afraid to stretch.
+### 5. Keep people around who help you grow
+A fixed mindset looks for people who make you feel good about yourself. A growth mindset looks for people who challenge you to get better. That applies to friends and partners, and to mentors and colleagues too. Some of the most useful people in my career have been the reviewers who sent my work back with questions.
 
-### 6. Labels get in the way, good and bad
-In a fixed mindset, both kinds of labels hurt. A positive label ("the brilliant one") makes you scared of losing it. A negative one makes you scared you deserve it. Either way, your attention goes to protecting an image instead of doing the work. In other words, the less you think about what you are, the more room you have to think about what you're doing.
-
-### 7. Success is giving your best
-Dweck calls it the somebody-nobody trap: win and I'm somebody, lose and I'm nobody. Champions think about it differently. They measure themselves by whether they prepared well and gave their best, whatever the scoreboard says. That's a healthier way to look at a tough audit season or a tax deadline too. You can't always control the outcome, but you can control the quality of your work.
-
-### 8. Leaders set the mindset for everyone
+### 6. Leaders set the mindset for everyone
 A fixed-mindset leader needs to be the smartest person in the room. So people stop disagreeing, mistakes get hidden and bad news travels slowly. A growth-mindset leader treats problems as things to fix and welcomes being challenged. For context, that's exactly what auditors look for when we assess a company's control environment. A culture where people feel safe raising a problem early is worth more than any policy manual.
 
-### 9. Effort alone isn't enough
-This is the part people often miss. A growth mindset doesn't mean praising effort that isn't working. If you're stuck, more hours of the same thing won't help. You need a new strategy, a better resource or someone to guide you. I've seen students reread the same study material for months. What usually moves them forward is changing how they study and asking for help, and much less the extra hours.
+### 7. Effort alone isn't enough
+This is the part people often miss. A growth mindset doesn't mean praising effort that isn't working. If you're stuck, more hours of the same thing won't help. You need a new strategy, a better resource or someone to guide you. I've seen students reread the same study material for months. What usually moves them forward is changing how they study and asking for help.
 
-### 10. Name your fixed mindset
+### 8. Name your fixed mindset
 We're all a mix of both mindsets. Certain situations, like a harsh review, a rival's success or a deadline, can push anyone into fixed-mindset thinking. Dweck suggests noticing what triggers it and even giving that voice a name, so you can talk back to it. And she adds that a vague vow to change rarely works. A specific plan (when, where and how you'll act) works much better.
 
 ## My takeaway
