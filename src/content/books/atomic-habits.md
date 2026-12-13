@@ -7,8 +7,7 @@ summary: "Small habits, big results: what I learned."
 colour: yellow
 cover: /images/atomic-habits.jpg
 date: 2026-12-13
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 I used to think change needed a big push. A new plan, a fresh start, lots of motivation. Then I noticed how quickly that motivation faded. So here are 10 lessons from the book and how they fit my journey.
