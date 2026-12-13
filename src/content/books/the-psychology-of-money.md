@@ -7,8 +7,7 @@ summary: "Money is more about behaviour than maths: lessons through a Chartered 
 colour: purple
 cover: /images/psychology-of-money.jpg
 date: 2026-12-13
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 As a Chartered Accountant, I spend my days with financial statements, tax returns and audit files. So you'd think good money decisions come down to knowing the numbers. But the numbers only record what people decide. This book explains why they decide the way they do. Here are 10 lessons from it, and how I see each one in my work.
