@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Steps from '../components/Steps.astro';
+import Level from '../components/Level.astro';
+import Icon from '../components/Icon.astro';
+import ArticleArt from '../components/ArticleArt.astro';
+import BookTile from '../components/BookTile.astro';
+import Empty from '../components/Empty.astro';
+import Socials from '../components/Socials.astro';
+import { getArticles, getBooks, readingTime } from '../lib/content';
+
+const articles = await getArticles();
+const books = await getBooks();
+const [featured, ...rest] = articles;
+const list = rest.slice(0, 3);
+const enc = encodeURIComponent;
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tagline">Begin <i></i> Build <i></i> Beyond</span>
+        <h1>Making money, tax and business <span class="hl">simple to understand</span>.</h1>
+        <p class="lead">Hi, I'm Badal, a Chartered Accountant in Nepal. I write practical guides on accounting and tax, share notes from the books that shaped my thinking, and document what I'm learning along the way.</p>
+        <div class="cta">
+          <a class="btn" href="/articles/">Start reading <Icon name="arrow" size={16} sw={2.2} /></a>
+          <a class="btn ghost" href="/about/#contact">Work with me</a>
+        </div>
+        <div class="hero-social"><span>Follow along</span><Socials /></div>
+      </div>
+      <div class="photo"><img src="/images/portrait.jpg" width="1000" height="1120" alt="Badal Babu Bhattarai at his desk" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <section class="block" id="journey" style="padding-top:24px">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">Start here</span><h2>Wherever you are, there's a next step.</h2><p class="sub">Everything on this site is organised around one idea: you begin with the basics, build real skills, then go beyond.</p></div></div>
+      <div class="journey">
+        <div class="stage"><div class="top"><span>01</span><Steps n={1} /></div><h3>Begin.</h3><p>New to accounting or tax? Start with the fundamentals, explained in plain language.</p>
+          <ul><li><a href="/articles/#Begin">Beginner guides <span>→</span></a></li><li><a href={`/articles/#${enc('Accounting & Tax')}`}>Accounting &amp; Tax <span>→</span></a></li></ul></div>
+        <div class="stage"><div class="top"><span>02</span><Steps n={2} /></div><h3>Build.</h3><p>Practical guides to run your business and manage your money with confidence.</p>
+          <ul><li><a href="/articles/#Build">Practical guides <span>→</span></a></li><li><a href={`/articles/#${enc('Business & Finance')}`}>Business &amp; Finance <span>→</span></a></li></ul></div>
+        <div class="stage"><div class="top"><span>03</span><Steps n={3} /></div><h3>Beyond.</h3><p>Books, ideas and lessons to think bigger about money, work and life.</p>
+          <ul><li><a href="/book-notes/">Book notes <span>→</span></a></li><li><a href={`/articles/#${enc('Life & Growth')}`}>Life &amp; Growth <span>→</span></a></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">Latest writing</span><h2>Recent articles</h2><p class="sub">Every article is marked <b>Begin</b>, <b>Build</b> or <b>Beyond</b>, so you always know where to start.</p></div>{featured && <a class="more" href="/articles/">All articles →</a>}</div>
+      {featured ? (
+        <div class="articles">
+          <a class="feature" href={`/articles/${featured.id}/`}>
+            <ArticleArt colour={featured.data.colour} />
+            <div class="body"><span class="tag">{featured.data.topic}</span><h3>{featured.data.title}</h3><p>{featured.data.description}</p>
+              <div class="meta"><Level level={featured.data.level} /><span>·</span><span>{readingTime(featured)} min read</span></div></div>
+          </a>
+          <div class="list">
+            {list.map((a) => (
+              <a class="item" href={`/articles/${a.id}/`}>
+                <ArticleArt colour={a.data.colour} class="thumb" />
+                <div><span class="tag">{a.data.topic}</span><h4>{a.data.title}</h4><div class="meta"><Level level={a.data.level} /><span>·</span><span>{readingTime(a)} min read</span></div></div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <Empty title="The first articles are on the way" text="Practical guides on accounting, tax and money are coming soon. Follow along to hear when they're out.">
+          <Socials />
+        </Empty>
+      )}
+    </div>
+  </section>
+
+  <section class="block tint">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">Beyond · Book notes</span><h2>Books that shaped how I think</h2></div>{books.length > 0 && <a class="more" href="/book-notes/">Browse the library →</a>}</div>
+      {books.length ? (
+        <div class="shelf">{books.slice(0, 6).map((b) => <BookTile entry={b} />)}</div>
+      ) : (
+        <Empty icon="book" title="Book notes coming soon" text="Summaries, key ideas and how I'm applying them, from the books on money, business and life that shaped my thinking." />
+      )}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="hire">
+        <div><span class="eyebrow">Work with me</span><h2>Need a Chartered Accountant?</h2><p>I help individuals and businesses with reporting, tax and advice, so you can focus on growing.</p><a class="btn" href="/about/#services">See services <Icon name="arrow" size={16} sw={2.2} /></a></div>
+        <div class="svc">
+          <div><span class="ic"><Icon name="chart" size={20} /></span><b>Financial Reporting</b><span>Accurate statements and reports you can act on.</span></div>
+          <div><span class="ic"><Icon name="calc" size={20} /></span><b>Tax Planning</b><span>Lower your liability and stay compliant.</span></div>
+          <div><span class="ic"><Icon name="bulb" size={20} /></span><b>Advisory</b><span>A trusted partner as your business grows.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,97 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleArt from '../../components/ArticleArt.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Level from '../../components/Level.astro';
+import Icon from '../../components/Icon.astro';
+import { getArticles, readingTime, formatDate } from '../../lib/content';
+import { CONTACT } from '../../consts';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, newer: all[i - 1], older: all[i + 1], all },
+  }));
+}
+const { entry, newer, older, all } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const toc = headings.filter((h) => h.depth === 2);
+const related = all.filter((a) => a.id !== entry.id && (a.data.topic === d.topic || a.data.level === d.level)).slice(0, 3);
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+---
+<Base title={d.title} description={d.description} current="Articles">
+  <article>
+    <header class="post-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/articles/">Articles</a><span>/</span><span>{d.topic}</span></nav>
+      <h1>{d.title}</h1>
+      <p class="dek">{d.description}</p>
+      <div class="byline">
+        <img src="/images/portrait.jpg" alt="">
+        <span><b>Badal Babu Bhattarai</b> · <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time></span>
+        <span>·</span><Level level={d.level} /><span>·</span><span>{readingTime(entry)} min read</span>
+      </div>
+    </header>
+    <div class="post-art"><ArticleArt colour={d.colour} class="banner" /></div>
+
+    <div class="post-layout">
+      {toc.length > 0 ? (
+        <aside class="toc" aria-label="On this page">
+          <h5>On this page</h5>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </aside>
+      ) : <div />}
+
+      <div class="prose">
+        <Content />
+
+        <div class="author">
+          <img src="/images/portrait.jpg" alt="">
+          <div><h4>Written by Badal Babu Bhattarai</h4><p>Chartered Accountant based in Bhaktapur, Nepal. I write to make accounting, tax and money simple to understand. <a href="/about/" style="color:var(--primary);font-weight:600">More about me →</a></p></div>
+        </div>
+        {(older || newer) && (
+          <div class="next">
+            {older ? <a href={`/articles/${older.id}/`}><small>Previous</small><b>{older.data.title}</b></a> : <span />}
+            {newer && <a href={`/articles/${newer.id}/`} style="text-align:right"><small>Next</small><b>{newer.data.title}</b></a>}
+          </div>
+        )}
+      </div>
+
+      <aside class="aside">
+        <div class="mini">
+          <h4>Have a question?</h4>
+          <p>Need help with your accounts or tax? Let's talk.</p>
+          <a class="btn yellow" href={CONTACT.whatsapp} target="_blank" rel="noopener"><Icon name="WhatsApp" size={16} /> WhatsApp me</a>
+        </div>
+        <div class="share" aria-label="Share">
+          <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener" aria-label="Share on LinkedIn"><Icon name="LinkedIn" size={16} /></a>
+          <a href={`https://wa.me/?text=${encodeURIComponent(d.title + ' ' + url)}`} target="_blank" rel="noopener" aria-label="Share on WhatsApp"><Icon name="WhatsApp" size={16} /></a>
+          <button type="button" class="copy" data-url={url} aria-label="Copy link"><Icon name="link" size={16} sw={2} /></button>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="block" style="padding-bottom:0">
+      <div class="wrap">
+        <div class="head"><div><span class="eyebrow">Keep reading</span><h2>Related articles</h2></div><a class="more" href="/articles/">All articles →</a></div>
+        <div class="grid3">{related.map((a) => <ArticleCard entry={a} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((l) => l.classList.toggle('on', l.hash === '#' + e.target.id));
+  }), { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('.prose h2[id]').forEach((h) => io.observe(h));
+  document.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => b.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(b.dataset.url!);
+    b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500);
+  }));
+</script>

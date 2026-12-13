@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookTile from '../../components/BookTile.astro';
+import Empty from '../../components/Empty.astro';
+import { getBooks } from '../../lib/content';
+const books = await getBooks();
+const cats = [...new Set(books.map((b) => b.data.category))].sort();
+---
+<Base title="Book Notes" current="Book Notes" description="Notes, key ideas and takeaways from books on money, business and life.">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Beyond · Book notes</span>
+      <h1>Books that shaped <span class="hl">how I think</span></h1>
+      <p>My notes, key ideas and takeaways from books on money, business and life. Each note ends with how I'm applying it: to begin, to build, and to go beyond.</p>
+    </div>
+  </section>
+  <section class="block" style="padding-top:48px">
+    <div class="wrap">
+      {books.length ? (
+        <>
+          {cats.length > 1 && (
+            <div class="filters"><span class="label">Category</span>
+              <button class="chip" data-v="" aria-pressed="true">All</button>
+              {cats.map((c) => <button class="chip" data-v={c} aria-pressed="false">{c}</button>)}
+            </div>
+          )}
+          <div class="shelf lib" id="lib">{books.map((b) => <BookTile entry={b} rating />)}</div>
+        </>
+      ) : (
+        <Empty icon="book" title="Book notes coming soon" text="Summaries, key ideas and how I'm applying them, from the books on money, business and life that shaped my thinking." />
+      )}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  chips.forEach((ch) => ch.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === ch)));
+    document.querySelectorAll<HTMLElement>('#lib .book').forEach((b) => {
+      b.style.display = !ch.dataset.v || b.dataset.cat === ch.dataset.v ? '' : 'none';
+    });
+  }));
+</script>

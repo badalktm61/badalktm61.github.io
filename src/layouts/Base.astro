@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import BrandSymbol from '../components/BrandSymbol.astro';
+import Mark from '../components/Mark.astro';
+import Socials from '../components/Socials.astro';
+import { SITE } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: 'Articles' | 'Book Notes' | 'About' | '';
+  image?: string;
+}
+const { title, description = SITE.description, current = '', image = '/images/portrait.jpg' } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  { label: 'Articles', href: '/articles/' },
+  { label: 'Book Notes', href: '/book-notes/' },
+  { label: 'Start here', href: '/#journey' },
+  { label: 'About', href: '/about/' },
+] as const;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={new URL(image, Astro.site)}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#462871">
+  <link rel="icon" href="/brand/bbb-mark.svg" type="image/svg+xml">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <BrandSymbol />
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap">
+      <a href="/" class="logo" aria-label={`${SITE.name}, home`}><Mark /><span>Badal Babu<br>Bhattarai</span></a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="main" id="nav" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={n.label === current ? 'page' : undefined}>{n.label}</a>)}
+        <a href="/about/#contact" class="btn">Work with me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <a href="/" class="logo"><Mark /><span>Badal Babu<br>Bhattarai</span></a>
+          <p class="tagline" style="margin:22px 0 0">Begin <i></i> Build <i></i> Beyond</p>
+          <p class="small">Chartered Accountant writing about accounting, money and books. Based in Bhaktapur, Nepal.</p>
+        </div>
+        <div><h5>Read</h5><ul><li><a href="/articles/">Articles</a></li><li><a href="/book-notes/">Book Notes</a></li><li><a href="/#journey">Start here</a></li></ul></div>
+        <div><h5>Work with me</h5><ul><li><a href="/about/#services">Services</a></li><li><a href="/about/">About</a></li><li><a href="/about/#contact">Contact</a></li></ul></div>
+        <div><h5>Follow</h5><Socials /></div>
+      </div>
+      <div class="base"><span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span><span>{SITE.tagline}</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const mb = document.querySelector('.menu-btn');
+    const nv = document.getElementById('nav');
+    mb?.addEventListener('click', () => mb.setAttribute('aria-expanded', String(nv?.classList.toggle('open'))));
+  </script>
+</body>
+</html>

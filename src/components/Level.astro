@@ -1,0 +1,7 @@
+---
+import Steps from './Steps.astro';
+import { LEVEL_NUM } from '../consts';
+interface Props { level: keyof typeof LEVEL_NUM }
+const { level } = Astro.props;
+---
+<span class="lvl"><Steps n={LEVEL_NUM[level]} />{level}</span>

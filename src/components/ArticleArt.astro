@@ -1,0 +1,9 @@
+---
+import Mark from './Mark.astro';
+import { BRAND_COLOURS } from '../consts';
+interface Props { colour: keyof typeof BRAND_COLOURS; class?: string }
+const { colour, class: cls = 'art' } = Astro.props;
+const bg = colour === 'purple' ? 'linear-gradient(135deg,#462871,#0042d6)' : BRAND_COLOURS[colour];
+const light = colour === 'yellow';
+---
+<div class={cls}><div class="gen" style={`background:${bg}${light ? ';color:#462871' : ''}`}><Mark /></div></div>

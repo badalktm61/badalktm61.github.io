@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import { SOCIALS } from '../consts';
+---
+<div class="socials">
+  {SOCIALS.map((s) => (
+    <a href={s.url} target="_blank" rel="noopener" aria-label={s.name}><Icon name={s.name} size={18} /></a>
+  ))}
+</div>

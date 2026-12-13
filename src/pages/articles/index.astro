@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Steps from '../../components/Steps.astro';
+import Empty from '../../components/Empty.astro';
+import Socials from '../../components/Socials.astro';
+import { getArticles } from '../../lib/content';
+import { LEVELS, LEVEL_NUM, TOPICS } from '../../consts';
+const articles = await getArticles();
+---
+<Base title="Articles" current="Articles" description="Practical, plain-English guides on accounting, tax and money by Badal Babu Bhattarai.">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Articles</span>
+      <h1>Guides on accounting, tax <span class="hl">and money</span></h1>
+      <p>Practical, plain-English writing. Filter by level to find where to begin, what to build next, and how to go beyond.</p>
+    </div>
+  </section>
+  <section class="block" style="padding-top:48px">
+    <div class="wrap">
+      {articles.length ? (
+        <>
+          <div class="filters">
+            <button class="chip" data-f="all" aria-pressed="true">All</button>
+            <span class="label">Level</span>
+            {LEVELS.map((l) => <button class="chip" data-f="level" data-v={l} aria-pressed="false"><Steps n={LEVEL_NUM[l]} />{l}</button>)}
+            <span class="sep"></span><span class="label">Topic</span>
+            {TOPICS.map((t) => <button class="chip" data-f="topic" data-v={t} aria-pressed="false">{t}</button>)}
+          </div>
+          <div class="grid3" id="grid">{articles.map((a) => <ArticleCard entry={a} />)}</div>
+          <p class="empty" id="empty">No articles match these filters yet.</p>
+        </>
+      ) : (
+        <Empty title="The first articles are on the way" text="Practical guides on accounting, tax and money are coming soon. Follow along to hear when they're out.">
+          <Socials />
+        </Empty>
+      )}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const state: Record<string, string | null> = { level: null, topic: null };
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  const grid = document.getElementById('grid');
+  function apply() {
+    let shown = 0;
+    grid?.querySelectorAll<HTMLElement>('.card').forEach((c) => {
+      const ok = (!state.level || c.dataset.level === state.level) && (!state.topic || c.dataset.topic === state.topic);
+      c.style.display = ok ? '' : 'none';
+      shown += Number(ok);
+    });
+    const empty = document.getElementById('empty');
+    if (empty) empty.style.display = shown ? 'none' : 'block';
+    chips.forEach((ch) => ch.setAttribute('aria-pressed',
+      ch.dataset.f === 'all' ? String(!state.level && !state.topic) : String(state[ch.dataset.f!] === ch.dataset.v)));
+  }
+  chips.forEach((ch) => ch.addEventListener('click', () => {
+    if (ch.dataset.f === 'all') { state.level = state.topic = null; }
+    else state[ch.dataset.f!] = state[ch.dataset.f!] === ch.dataset.v ? null : ch.dataset.v!;
+    apply();
+  }));
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (chips.some((c) => c.dataset.f === 'level' && c.dataset.v === h)) state.level = h;
+  if (chips.some((c) => c.dataset.f === 'topic' && c.dataset.v === h)) state.topic = h;
+  if (grid) apply();
+</script>

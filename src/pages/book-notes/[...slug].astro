@@ -1,0 +1,69 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BookTile from '../../components/BookTile.astro';
+import Steps from '../../components/Steps.astro';
+import Icon from '../../components/Icon.astro';
+import { getBooks } from '../../lib/content';
+import { BRAND_COLOURS } from '../../consts';
+
+export async function getStaticPaths() {
+  const all = await getBooks();
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const more = all.filter((b) => b.id !== entry.id).slice(0, 6);
+const light = d.colour === 'yellow';
+---
+<Base title={`${d.title} · Book notes`} description={d.summary} current="Book Notes">
+  <div class="note-layout">
+    <aside class="note-side">
+      <div class="cover" style={`background:${BRAND_COLOURS[d.colour]}${light ? ';color:#0c0c0c' : ''}`}><b>{d.title}</b><small>{d.author}</small></div>
+      <ul class="facts">
+        <li><span>Author</span><span>{d.author}</span></li>
+        {d.published && <li><span>Published</span><span>{d.published}</span></li>}
+        <li><span>Category</span><span>{d.category}</span></li>
+        {d.rating && <li><span>My rating</span><span class="stars">{'★'.repeat(d.rating)}{'☆'.repeat(5 - d.rating)}</span></li>}
+      </ul>
+      {d.link && <a class="btn" href={d.link} target="_blank" rel="noopener">Get the book <Icon name="arrow" size={16} sw={2.2} /></a>}
+      <a class="btn ghost" href="/book-notes/"><Icon name="back" size={16} sw={2.2} /> All book notes</a>
+    </aside>
+
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/book-notes/">Book Notes</a><span>/</span><span>{d.title}</span></nav>
+      <h1 class="note-title">{d.title}</h1>
+      <p class="note-sub">{d.summary}</p>
+
+      {d.threeSentences.length > 0 && (
+        <>
+          <h2>The book in {d.threeSentences.length === 3 ? 'three sentences' : 'brief'}</h2>
+          <div class="three"><ol>{d.threeSentences.map((s) => <li>{s}</li>)}</ol></div>
+        </>
+      )}
+
+      <div class="note-body"><Content /></div>
+
+      {d.apply && (
+        <>
+          <h2>How I'm applying it</h2>
+          <div class="apply">
+            <div><b>Begin <Steps n={1} /></b>{d.apply.begin}</div>
+            <div><b>Build <Steps n={2} /></b>{d.apply.build}</div>
+            <div><b>Beyond <Steps n={3} /></b>{d.apply.beyond}</div>
+          </div>
+        </>
+      )}
+    </article>
+  </div>
+
+  {more.length > 0 && (
+    <section class="block" style="padding-bottom:0">
+      <div class="wrap">
+        <div class="head"><div><span class="eyebrow">More book notes</span><h2>You might also like</h2></div><a class="more" href="/book-notes/">Browse the library →</a></div>
+        <div class="shelf">{more.map((b) => <BookTile entry={b} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>

@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ArticleArt from './ArticleArt.astro';
+import Level from './Level.astro';
+import { readingTime } from '../lib/content';
+interface Props { entry: CollectionEntry<'articles'> }
+const { entry } = Astro.props;
+const d = entry.data;
+---
+<a class="card" href={`/articles/${entry.id}/`} data-level={d.level} data-topic={d.topic}>
+  <ArticleArt colour={d.colour} />
+  <div class="body">
+    <div><span class="tag">{d.topic}</span>{d.draft && <span class="tag draft">Draft</span>}</div>
+    <h3>{d.title}</h3>
+    <p>{d.description}</p>
+    <div class="meta"><Level level={d.level} /><span>·</span><span>{readingTime(entry)} min read</span></div>
+  </div>
+</a>

@@ -1,0 +1,55 @@
+# Configuration for Pages CMS (https://pagescms.org): a free web editor for this site.
+# Sign in there with GitHub, open this repository, and write articles and book notes in the browser.
+media:
+  input: public/images/uploads
+  output: /images/uploads
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/articles
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, level, topic, date, draft]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Short description, type: text, required: true, description: "One or two sentences shown on cards and in search results." }
+      - { name: date, label: Publish date, type: date, required: true }
+      - { name: topic, label: Topic, type: select, required: true, options: { values: ["Accounting & Tax", "Business & Finance", "Life & Growth"] } }
+      - { name: level, label: Level, type: select, required: true, options: { values: [Begin, Build, Beyond] } }
+      - { name: colour, label: Card colour, type: select, default: purple, options: { values: [purple, royal, navy, black, yellow, sky, rust, lilac, cocoa, maroon] } }
+      - { name: draft, label: Draft (hidden from the live site), type: boolean, default: true }
+      - { name: body, label: Article, type: rich-text }
+
+  - name: books
+    label: Book Notes
+    type: collection
+    path: src/content/books
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, author, category, rating, draft]
+      primary: title
+    fields:
+      - { name: title, label: Book title, type: string, required: true }
+      - { name: author, label: Author, type: string, required: true }
+      - { name: category, label: Category, type: select, required: true, options: { values: [Accounting, Business, Investing, "Money & behaviour", "Personal finance", Productivity, Psychology, Life] } }
+      - { name: published, label: Year published, type: number }
+      - { name: rating, label: My rating (1-5), type: number, options: { min: 1, max: 5 } }
+      - { name: summary, label: One-line summary, type: text, required: true }
+      - { name: threeSentences, label: The book in three sentences, type: string, list: { max: 3 } }
+      - name: apply
+        label: How I'm applying it
+        type: object
+        fields:
+          - { name: begin, label: Begin, type: text }
+          - { name: build, label: Build, type: text }
+          - { name: beyond, label: Beyond, type: text }
+      - { name: link, label: Link to buy (optional), type: string }
+      - { name: colour, label: Cover colour, type: select, default: purple, options: { values: [purple, royal, navy, black, yellow, sky, rust, lilac, cocoa, maroon] } }
+      - { name: date, label: Date added, type: date, required: true }
+      - { name: draft, label: Draft (hidden from the live site), type: boolean, default: true }
+      - { name: body, label: Key ideas and notes, type: rich-text }
