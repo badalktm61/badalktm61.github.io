@@ -8,6 +8,7 @@ import BookTile from '../components/BookTile.astro';
 import Empty from '../components/Empty.astro';
 import Socials from '../components/Socials.astro';
 import VideoGallery from '../components/VideoGallery.astro';
+import CurrentlyReading from '../components/CurrentlyReading.astro';
 import { getVideos } from '../lib/content';
 import { YOUTUBE_URL } from '../consts';
 import { getArticles, getBooks, readingTime } from '../lib/content';
@@ -92,6 +93,7 @@ const hasVideos = (await getVideos()).length > 0;
       ) : (
         <Empty icon="book" title="Book notes coming soon" text="Summaries, key ideas and how I'm applying them, from the books on money, business and life that shaped my thinking." />
       )}
+      <CurrentlyReading compact />
     </div>
   </section>
 

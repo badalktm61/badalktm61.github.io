@@ -1,0 +1,24 @@
+---
+import { getCurrentlyReading } from '../lib/goodreads';
+import { GOODREADS } from '../consts';
+import Icon from './Icon.astro';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const books = await getCurrentlyReading();
+---
+{books.length > 0 && (
+  <div class:list={['reading', { compact }]}>
+    <div class="reading-head">
+      <div><span class="eyebrow">On my desk right now</span><h3>Currently reading</h3></div>
+      <a class="btn ghost small" href={GOODREADS.profile} target="_blank" rel="noopener"><Icon name="Goodreads" size={16} />Follow on Goodreads</a>
+    </div>
+    <div class="reading-list">
+      {books.map((b) => (
+        <a class="reading-book" href={b.url} target="_blank" rel="noopener">
+          <img src={b.cover} alt={`Cover of ${b.title}`} loading="lazy" />
+          <span><b>{b.title}</b><small>{b.author}</small><em><i></i>Reading now</em></span>
+        </a>
+      ))}
+    </div>
+  </div>
+)}

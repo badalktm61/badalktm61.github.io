@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild every day so the Goodreads "Currently reading" list stays fresh.
+  schedule:
+    - cron: '17 0 * * *'
 
 permissions:
   contents: read

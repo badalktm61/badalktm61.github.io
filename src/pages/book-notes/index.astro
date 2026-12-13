@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import BookTile from '../../components/BookTile.astro';
 import Empty from '../../components/Empty.astro';
+import CurrentlyReading from '../../components/CurrentlyReading.astro';
 import { getBooks } from '../../lib/content';
 const books = await getBooks();
 const cats = [...new Set(books.map((b) => b.data.category))].sort();
@@ -16,6 +17,7 @@ const cats = [...new Set(books.map((b) => b.data.category))].sort();
   </section>
   <section class="block" style="padding-top:48px">
     <div class="wrap">
+      <CurrentlyReading />
       {books.length ? (
         <>
           {cats.length > 1 && (

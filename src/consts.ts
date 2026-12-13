@@ -21,7 +21,11 @@ export const SOCIALS = [
   { name: 'TikTok', url: 'https://www.tiktok.com/@badalbabubhattarai' },
   { name: 'Instagram', url: 'https://www.instagram.com/badalbabubhattarai/' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/ca-bbb/' },
+  { name: 'Goodreads', url: 'https://www.goodreads.com/badalbabubhattarai' },
 ].filter((s) => s.url);
+
+// Goodreads: the profile link and the user number used to read the currently-reading shelf.
+export const GOODREADS = { profile: 'https://www.goodreads.com/badalbabubhattarai', userId: '58311176' };
 
 export const TOPICS = ['Accounting & Tax', 'Business & Finance', 'Life & Growth'] as const;
 export const LEVELS = ['Begin', 'Build', 'Beyond'] as const;
