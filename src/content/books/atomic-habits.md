@@ -5,6 +5,7 @@ category: Productivity
 published: 2018
 summary: "Small habits, big results: what I learned."
 colour: yellow
+cover: /images/atomic-habits.jpg
 date: 2026-12-13
 # Draft until reviewed. Set to false to publish.
 draft: true
