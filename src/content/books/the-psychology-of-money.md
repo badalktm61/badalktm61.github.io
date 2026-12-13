@@ -5,6 +5,7 @@ category: Money & behaviour
 published: 2020
 summary: "Money is more about behaviour than maths: what I learned."
 colour: purple
+cover: /images/psychology-of-money.jpg
 date: 2026-12-13
 # Draft until reviewed. Set to false to publish.
 draft: true
