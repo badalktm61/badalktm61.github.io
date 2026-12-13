@@ -422,3 +422,85 @@ footer.site .socials{margin-top:4px}
 .reading-book em{font-style:normal;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--primary);margin-top:4px}
 .reading-book em i{width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgba(255,232,91,.35)}
 @media (max-width:620px){.reading{padding:22px 18px}.reading-list{grid-template-columns:1fr}}
+
+/* ---------- About: snapshots slideshow ---------- */
+.snaps{position:relative}
+.snaps-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:32px;outline-offset:4px}
+.snaps-track::-webkit-scrollbar{display:none}
+.snap{flex:0 0 100%;scroll-snap-align:start;min-height:400px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:40px;padding:56px 64px;color:#fff}
+.snap-copy{position:relative;z-index:1;max-width:560px}
+.snap h3{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.03em;color:inherit;margin:14px 0 14px}
+.snap p{font-size:17px;opacity:.9;margin:0 0 18px}
+.snap-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.14)}
+.snap-link{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:12px 20px;border-radius:999px;background:var(--yellow);color:var(--purple);transition:transform .15s}
+.snap-link:hover{transform:translateX(3px)}
+.snap-big{font-size:clamp(72px,10vw,128px)!important;font-weight:700;line-height:.9;letter-spacing:-.05em;color:var(--yellow);opacity:1!important;margin:18px 0 0!important}
+/* slide colours */
+.snap-photo{background:linear-gradient(0deg,rgba(70,40,113,.92),rgba(70,40,113,.15) 70%),url(/images/hero.jpg) center 35%/cover;align-items:flex-end}
+.snap-purple{background:radial-gradient(circle at 85% 20%,#6a3fa8,transparent 55%),var(--purple)}
+.snap-books{background:var(--surface);color:var(--ink)}
+.snap-books .snap-kicker{background:var(--chip);color:var(--purple)}
+.snap-books p{color:var(--text)}
+.snap-books .snap-link{background:var(--purple);color:#fff}
+.snap-yellow{background:var(--yellow);color:var(--purple)}
+.snap-yellow .snap-kicker{background:rgba(70,40,113,.1)}
+.snap-yellow .snap-link{background:var(--purple);color:#fff}
+.snap-navy{background:linear-gradient(160deg,#16275a,var(--navy) 60%)}
+.snap-steps{background:linear-gradient(120deg,var(--purple),#2b1850);justify-content:center;text-align:center}
+.snap-steps .snap-copy{max-width:none}
+/* decorations */
+.snap-phone{flex:0 0 200px;height:300px;border-radius:30px;background:linear-gradient(170deg,#5b3591,#2b1850);border:6px solid #1a0f30;box-shadow:0 30px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:space-between;padding:26px 20px;transform:rotate(6deg)}
+.snap-phone span{font-weight:600;font-size:19px;line-height:1.2}
+.snap-phone i{width:56px;height:56px;border-radius:50%;background:var(--yellow);color:var(--purple);display:grid;place-items:center;align-self:flex-end}
+.snap-fan{position:relative;flex:0 0 340px;height:280px}
+.snap-fan img{position:absolute;top:20px;width:150px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;box-shadow:0 18px 40px rgba(12,12,12,.25)}
+.snap-fan img:nth-child(1){left:0;transform:rotate(-12deg)}
+.snap-fan img:nth-child(2){left:65px;transform:rotate(-4deg);top:8px}
+.snap-fan img:nth-child(3){left:130px;transform:rotate(4deg);top:8px}
+.snap-fan img:nth-child(4){left:190px;transform:rotate(12deg)}
+.snap-chips{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.snap-chips li{padding:10px 18px;border-radius:999px;background:#fff;font-weight:600;font-size:16px}
+.snap-ridge{position:absolute;right:0;bottom:0;width:62%;height:70%;fill:var(--purple);opacity:.9}
+.snap-ridge .far{fill:#2b1850;opacity:.9}
+.snap-bbb{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 36px;font-size:clamp(36px,6vw,72px)!important;margin:22px 0 30px!important}
+.snap-bbb span{display:inline-flex;align-items:center;gap:14px}
+.snap-bbb span:nth-child(2){color:var(--yellow)}
+/* entrance animation for the slide in view */
+@media (prefers-reduced-motion:no-preference){
+  .snap .snap-copy>*,.snap-phone,.snap-fan img,.snap-ridge{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .snaps.ready .snap:not(.on) .snap-copy>*{opacity:0;transform:translateY(18px)}
+  .snap.on .snap-copy>*:nth-child(2){transition-delay:.08s}
+  .snap.on .snap-copy>*:nth-child(3){transition-delay:.16s}
+  .snap.on .snap-copy>*:nth-child(4){transition-delay:.24s}
+  .snaps.ready .snap:not(.on) .snap-phone{opacity:0;transform:rotate(14deg) translateY(40px)}
+  .snaps.ready .snap:not(.on) .snap-fan img{opacity:0;transform:translateY(40px) rotate(0)}
+  .snap.on .snap-fan img:nth-child(2){transition-delay:.08s}
+  .snap.on .snap-fan img:nth-child(3){transition-delay:.16s}
+  .snap.on .snap-fan img:nth-child(4){transition-delay:.24s}
+  .snaps.ready .snap:not(.on) .snap-ridge{transform:translateY(30%)}
+  .snap-photo.on{animation:snap-zoom 7s ease-out both}
+  @keyframes snap-zoom{from{background-size:auto,115%}to{background-size:auto,100%}}
+}
+/* controls */
+.snaps-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
+.snaps-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--purple);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.snaps-btn:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
+.snaps-dots{display:flex;gap:8px}
+.snaps-dots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:var(--line);cursor:pointer;overflow:hidden;position:relative;transition:width .3s}
+.snaps-dots button.on{width:42px;background:var(--chip)}
+.snaps-dots button i{position:absolute;inset:0;background:var(--purple);transform-origin:left;transform:scaleX(0)}
+.snaps-dots button.on i{transform:scaleX(1)}
+.snaps.running .snaps-dots button.on i{animation:snap-fill var(--snap-delay,6s) linear both}
+@keyframes snap-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:820px){
+  .snap{flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:36px 28px;min-height:520px;gap:24px}
+  .snap-phone{flex:none;width:150px;height:210px;order:-1;align-self:flex-end;padding:18px 14px}
+  .snap-phone span{font-size:15px}
+  .snap-fan{flex:none;width:280px;height:200px;order:-1;align-self:center}
+  .snap-fan img{width:110px}
+  .snap-fan img:nth-child(2){left:50px}.snap-fan img:nth-child(3){left:100px}.snap-fan img:nth-child(4){left:150px}
+  .snap-ridge{width:100%;height:40%}
+  .snap-navy{justify-content:flex-start}
+  .snap-steps{justify-content:center;align-items:center}
+  .snaps-track{border-radius:24px}
+}
