@@ -165,14 +165,44 @@ footer{padding:64px 0 48px;border-top:1px solid var(--line);margin-top:96px}
 body.ledger footer{background:var(--navy);border:0;color:rgba(255,255,255,.7)}
 footer .wrap{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
 footer h5{font:700 13px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
-body.ledger footer h5{color:#fff}
+body.ledger footer h5,body.ledger footer .tagline{color:#fff!important}
 footer ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:2.1}
 footer a:hover{color:var(--link)}
 footer .small{font-size:14px;max-width:32ch;margin-top:16px}
 
+/* ---- Brand tagline: Begin · Build · Beyond ---- */
+.tagline{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.tagline i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+body.ledger .tagline i{background:var(--sky)}
+.steps{display:inline-flex;align-items:end;gap:3px;height:16px}
+.steps b{width:5px;border-radius:2px;background:currentColor;opacity:.25}
+.steps b:nth-child(1){height:6px}.steps b:nth-child(2){height:11px}.steps b:nth-child(3){height:16px}
+.steps[data-n="1"] b:nth-child(-n+1),.steps[data-n="2"] b:nth-child(-n+2),.steps[data-n="3"] b{opacity:1}
+
+/* Journey */
+.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:end}
+.stage{border-radius:var(--r);padding:30px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s}
+.stage:hover{transform:translateY(-4px)}
+.stage:nth-child(1){min-height:350px}.stage:nth-child(2){min-height:395px}
+.stage:nth-child(3){min-height:440px;background:var(--band);color:#fff;border-color:transparent}
+.stage .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--link)}
+.stage:nth-child(3) .top{color:#fff}
+.stage h3{font-size:clamp(40px,4.4vw,56px);font-weight:700;letter-spacing:-.035em;margin:auto 0 12px;padding-top:40px}
+.stage:nth-child(3) h3{color:#fff}
+.stage p{font-size:15.5px;margin:0 0 20px}
+.stage:nth-child(3) p{color:rgba(255,255,255,.85)}
+.stage ul{list-style:none;margin:0;padding:0;font-size:15px;font-weight:600}
+.stage li a{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);color:var(--ink)}
+.stage:nth-child(3) li a{border-color:rgba(255,255,255,.2);color:#fff}
+.stage li a:hover{color:var(--link)}
+.stage:nth-child(3) li a:hover{color:var(--yellow)}
+.lvl{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--link)}
+.legend{font-size:14px;color:var(--muted);margin:10px 0 0}
+
 /* Responsive */
 @media (max-width:980px){
-  .hero .wrap,.articles,.band{grid-template-columns:1fr}
+  .hero .wrap,.articles,.band,.journey{grid-template-columns:1fr}
+  .stage:nth-child(n){min-height:0}
   .photo{justify-self:start;max-width:340px}
   .topics{grid-template-columns:repeat(2,1fr)}
   .shelf{grid-template-columns:repeat(3,1fr)}
@@ -210,7 +240,7 @@ footer .small{font-size:14px;max-width:32ch;margin-top:16px}
     <nav class="main">
       <a href="#articles">Articles</a>
       <a href="#books">Book Notes</a>
-      <a href="#topics">Topics</a>
+      <a href="#journey">Start here</a>
       <a href="#">About</a>
       <a href="#newsletter" class="btn">Subscribe</a>
     </nav>
@@ -221,9 +251,9 @@ footer .small{font-size:14px;max-width:32ch;margin-top:16px}
   <svg class="watermark"><use href="#bbb"/></svg>
   <div class="wrap">
     <div>
-      <span class="eyebrow" style="color:inherit;opacity:.7">Chartered Accountant · Nepal</span>
+      <span class="tagline">Begin <i></i> Build <i></i> Beyond</span>
       <h1 style="margin-top:14px">Making money, tax and business <span class="hl">simple to understand</span>.</h1>
-      <p class="lead">Hi, I'm Badal. I write practical guides on accounting and tax in Nepal, share notes from the books that shaped my thinking, and document what I'm learning along the way.</p>
+      <p class="lead">Hi, I'm Badal, a Chartered Accountant in Nepal. I write practical guides on accounting and tax in Nepal, share notes from the books that shaped my thinking, and document what I'm learning along the way.</p>
       <form class="signup" onsubmit="return false">
         <input type="email" placeholder="Your email address" aria-label="Email address">
         <button class="btn">Get the newsletter</button>
@@ -234,21 +264,35 @@ footer .small{font-size:14px;max-width:32ch;margin-top:16px}
   </div>
 </section>
 
-<section class="block" id="topics">
+<section class="block" id="journey">
   <div class="wrap">
-    <div class="head"><div><span class="eyebrow">Start here</span><h2>Explore by topic</h2></div></div>
-    <div class="topics">
-      <a class="topic" href="#"><div class="ic" style="background:#462871"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg></div><h3>Accounting &amp; Tax</h3><p>Plain-English guides to tax, VAT and compliance in Nepal.</p></a>
-      <a class="topic" href="#"><div class="ic" style="background:#0042d6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Business &amp; Finance</h3><p>Reading financial statements, cash flow and growth.</p></a>
-      <a class="topic" href="#"><div class="ic" style="background:#c53b1a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><h3>Book Notes</h3><p>Summaries and key ideas from books worth your time.</p></a>
-      <a class="topic" href="#"><div class="ic" style="background:#342118"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11 4 6 3-4 5 9z"/></svg></div><h3>Life &amp; Growth</h3><p>Hiking, habits, music and lessons from the journey.</p></a>
+    <div class="head"><div><span class="eyebrow">Start here</span><h2>Wherever you are, there's a next step.</h2><p class="legend" style="font-size:16px;max-width:52ch">Everything on this site is organised around one idea: you begin with the basics, build real skills, then go beyond.</p></div></div>
+    <div class="journey">
+      <div class="stage">
+        <div class="top"><span>01</span><span class="steps" data-n="1"><b></b><b></b><b></b></span></div>
+        <h3>Begin.</h3>
+        <p>New to accounting or tax? Start with the fundamentals, explained in plain language.</p>
+        <ul><li><a href="#">Accounting basics <span>→</span></a></li><li><a href="#">Tax 101 for Nepal <span>→</span></a></li></ul>
+      </div>
+      <div class="stage">
+        <div class="top"><span>02</span><span class="steps" data-n="2"><b></b><b></b><b></b></span></div>
+        <h3>Build.</h3>
+        <p>Practical guides to run your business and manage your money with confidence.</p>
+        <ul><li><a href="#">Business &amp; Finance <span>→</span></a></li><li><a href="#">Bookkeeping systems <span>→</span></a></li></ul>
+      </div>
+      <div class="stage">
+        <div class="top"><span>03</span><span class="steps" data-n="3"><b></b><b></b><b></b></span></div>
+        <h3>Beyond.</h3>
+        <p>Books, ideas and lessons to think bigger about money, work and life.</p>
+        <ul><li><a href="#books">Book notes <span>→</span></a></li><li><a href="#">Life &amp; Growth <span>→</span></a></li></ul>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="block" id="articles" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><div><span class="eyebrow">Latest writing</span> <span class="sample">Sample titles</span><h2>Recent articles</h2></div><a class="more" href="#">All articles →</a></div>
+    <div class="head"><div><span class="eyebrow">Latest writing</span> <span class="sample">Sample titles</span><h2>Recent articles</h2><p class="legend">Every article is marked <b>Begin</b>, <b>Build</b> or <b>Beyond</b>, so you always know where to start.</p></div><a class="more" href="#">All articles →</a></div>
     <div class="articles">
       <a class="feature" href="#">
         <div class="art"><div class="gen" style="background:linear-gradient(135deg,#462871,#0042d6)"><svg><use href="#bbb"/></svg></div></div>
@@ -256,13 +300,13 @@ footer .small{font-size:14px;max-width:32ch;margin-top:16px}
           <span class="tag">Accounting &amp; Tax</span>
           <h3>Income tax in Nepal, explained: slabs, deductions and how to file</h3>
           <p>A step-by-step guide for salaried employees and freelancers, with worked examples you can follow along.</p>
-          <div class="meta"><span>12 min read</span><span>·</span><span>Sample</span></div>
+          <div class="meta"><span class="lvl"><span class="steps" data-n="1"><b></b><b></b><b></b></span>Begin</span><span>·</span><span>12 min read</span></div>
         </div>
       </a>
       <div class="list">
-        <a class="item" href="#"><div class="thumb"><div class="gen" style="background:#0a1839"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div></div><div><span class="tag">Business &amp; Finance</span><h4>How to read a balance sheet in 10 minutes</h4><div class="meta"><span>7 min read</span></div></div></a>
-        <a class="item" href="#"><div class="thumb"><div class="gen" style="background:#c53b1a"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div></div><div><span class="tag">Accounting &amp; Tax</span><h4>VAT registration in Nepal: when do you actually need it?</h4><div class="meta"><span>6 min read</span></div></div></a>
-        <a class="item" href="#"><div class="thumb"><div class="gen" style="background:#462871"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div></div><div><span class="tag">Business &amp; Finance</span><h4>5 bookkeeping habits every small business should build</h4><div class="meta"><span>5 min read</span></div></div></a>
+        <a class="item" href="#"><div class="thumb"><div class="gen" style="background:#0a1839"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div></div><div><span class="tag">Business &amp; Finance</span><h4>How to read a balance sheet in 10 minutes</h4><div class="meta"><span class="lvl"><span class="steps" data-n="1"><b></b><b></b><b></b></span>Begin</span><span>·</span><span>7 min read</span></div></div></a>
+        <a class="item" href="#"><div class="thumb"><div class="gen" style="background:#c53b1a"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div></div><div><span class="tag">Accounting &amp; Tax</span><h4>VAT registration in Nepal: when do you actually need it?</h4><div class="meta"><span class="lvl"><span class="steps" data-n="2"><b></b><b></b><b></b></span>Build</span><span>·</span><span>6 min read</span></div></div></a>
+        <a class="item" href="#"><div class="thumb"><div class="gen" style="background:#462871"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div></div><div><span class="tag">Business &amp; Finance</span><h4>5 bookkeeping habits every small business should build</h4><div class="meta"><span class="lvl"><span class="steps" data-n="2"><b></b><b></b><b></b></span>Build</span><span>·</span><span>5 min read</span></div></div></a>
       </div>
     </div>
   </div>
@@ -270,7 +314,7 @@ footer .small{font-size:14px;max-width:32ch;margin-top:16px}
 
 <section class="block books-bg" id="books">
   <div class="wrap">
-    <div class="head"><div><span class="eyebrow">Book notes</span><h2>Books that shaped how I think</h2></div><a class="more" href="#">Browse the library →</a></div>
+    <div class="head"><div><span class="eyebrow">Beyond · Book notes</span><h2>Books that shaped how I think</h2></div><a class="more" href="#">Browse the library →</a></div>
     <div class="shelf">
       <a class="book" href="#"><div class="cover" style="background:#462871"><b>The Psychology of Money</b><small>Morgan Housel</small></div><h4>The Psychology of Money</h4><p>Money &amp; behaviour</p></a>
       <a class="book" href="#"><div class="cover" style="background:#0042d6"><b>Atomic Habits</b><small>James Clear</small></div><h4>Atomic Habits</h4><p>Habits</p></a>
@@ -287,8 +331,8 @@ footer .small{font-size:14px;max-width:32ch;margin-top:16px}
     <div class="band">
       <svg class="mark"><use href="#bbb"/></svg>
       <div>
-        <h2>Get one useful idea about money every week.</h2>
-        <p>Tax tips, finance explained simply, and the best things I've read. Free, every Sunday.</p>
+        <h2>Begin your week with one useful idea about money.</h2>
+        <p>Basics to begin with, systems to build on, and books to take you beyond. Free, every Sunday.</p>
       </div>
       <form class="signup" onsubmit="return false">
         <input type="email" placeholder="Your email address" aria-label="Email address">
@@ -302,6 +346,7 @@ footer .small{font-size:14px;max-width:32ch;margin-top:16px}
   <div class="wrap">
     <div>
       <a href="#" class="logo"><svg><use href="#bbb"/></svg><span>Badal Babu<br>Bhattarai</span></a>
+      <p class="tagline" style="margin:22px 0 0;color:var(--ink)">Begin <i></i> Build <i></i> Beyond</p>
       <p class="small">Chartered Accountant writing about accounting, money and books. Based in Bhaktapur, Nepal.</p>
     </div>
     <div><h5>Read</h5><ul><li><a href="#">Articles</a></li><li><a href="#">Book Notes</a></li><li><a href="#">Newsletter</a></li></ul></div>
