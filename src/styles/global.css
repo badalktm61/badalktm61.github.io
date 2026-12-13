@@ -504,3 +504,33 @@ footer.site .socials{margin-top:4px}
   .snap-steps{justify-content:center;align-items:center}
   .snaps-track{border-radius:24px}
 }
+/* snapshots: speaking and services slides */
+.snap-stage{background:radial-gradient(ellipse at 78% -10%,rgba(255,232,91,.35),transparent 55%),linear-gradient(150deg,var(--royal),#0a2a8a)}
+.snap-stage .snap-chips li{color:var(--royal)}
+.snap-mic{position:relative;flex:0 0 260px;height:300px;display:grid;place-items:center;color:var(--yellow)}
+.snap-mic svg{position:relative;z-index:1;filter:drop-shadow(0 18px 30px rgba(0,0,0,.3))}
+.snap-mic .beam{position:absolute;left:50%;top:-80px;width:280px;height:420px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,232,91,.4),rgba(255,232,91,0) 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.snap-ledger{flex:0 0 300px;background:#fff;border-radius:18px;padding:24px 26px;box-shadow:0 24px 50px rgba(70,40,113,.22);transform:rotate(3deg);color:var(--ink);font-size:16px}
+.snap-ledger b{display:block;font-size:18px;margin-bottom:10px;color:var(--purple)}
+.snap-ledger span{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px dashed var(--line)}
+.snap-ledger i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--purple);color:var(--yellow);display:grid;place-items:center;font-weight:700;font-size:14px}
+.snap-ledger .up i{background:var(--yellow);color:var(--purple);box-shadow:0 0 0 2px var(--purple)}
+@media (prefers-reduced-motion:no-preference){
+  .snap-mic,.snap-ledger,.snap-ledger span{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .snaps.ready .snap:not(.on) .snap-mic{opacity:0;transform:translateY(40px)}
+  .snaps.ready .snap:not(.on) .snap-ledger{opacity:0;transform:rotate(10deg) translateY(40px)}
+  .snaps.ready .snap:not(.on) .snap-ledger span{opacity:0;transform:translateX(16px)}
+  .snap.on .snap-ledger span:nth-of-type(1){transition-delay:.2s}
+  .snap.on .snap-ledger span:nth-of-type(2){transition-delay:.35s}
+  .snap.on .snap-ledger span:nth-of-type(3){transition-delay:.5s}
+  .snap.on .snap-ledger span:nth-of-type(4){transition-delay:.65s}
+  .snap-stage.on .beam{animation:snap-beam 3s ease-in-out infinite alternate}
+  @keyframes snap-beam{from{opacity:.55}to{opacity:1}}
+}
+@media (max-width:820px){
+  .snap-mic{flex:none;width:100%;height:150px;order:-1}
+  .snap-mic svg{width:100px;height:100px}
+  .snap-mic .beam{height:240px;top:-60px;width:180px}
+  .snap-ledger{flex:none;width:100%;max-width:300px;order:-1;align-self:center;padding:16px 20px;font-size:14px}
+  .snap-ledger span{padding:7px 0}
+}

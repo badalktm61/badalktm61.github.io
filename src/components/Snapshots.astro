@@ -10,15 +10,17 @@ const videoCount = (await getVideos()).length;
 ---
 <section class="snaps" aria-roledescription="carousel" aria-label="Snapshots">
   <div class="snaps-track" tabindex="0">
-    <article class="snap snap-photo" aria-roledescription="slide" aria-label="1 of 6">
+    <article class="snap snap-stage" aria-roledescription="slide">
       <div class="snap-copy">
-        <span class="snap-kicker"><Icon name="pin" size={16} /> Home base</span>
-        <h3>Bhaktapur, in the Kathmandu Valley.</h3>
-        <p>Where I work with clients during the week, and where the trails start on weekends.</p>
+        <span class="snap-kicker"><Icon name="mic" size={16} /> Public speaking &amp; training</span>
+        <h3>I speak and run trainings on money and personal growth.</h3>
+        <ul class="snap-chips"><li>Personal finance</li><li>Time management</li><li>Goal setting</li></ul>
+        <a class="snap-link" href="#contact">Invite me to speak <Icon name="arrow" size={16} sw={2.2} /></a>
       </div>
+      <div class="snap-mic" aria-hidden="true"><span class="beam"></span><Icon name="mic" size={150} sw={1.2} /></div>
     </article>
 
-    <article class="snap snap-purple" aria-roledescription="slide" aria-label="2 of 6">
+    <article class="snap snap-purple" aria-roledescription="slide">
       <div class="snap-copy">
         <span class="snap-kicker"><Icon name="Play" size={16} /> On TikTok</span>
         <p class="snap-big">200K+</p>
@@ -28,7 +30,7 @@ const videoCount = (await getVideos()).length;
       <div class="snap-phone" aria-hidden="true"><span>How to read an audit report</span><i><Icon name="Play" size={26} /></i></div>
     </article>
 
-    <article class="snap snap-books" aria-roledescription="slide" aria-label="3 of 6">
+    <article class="snap snap-books" aria-roledescription="slide">
       <div class="snap-copy">
         <span class="snap-kicker"><Icon name="book" size={16} /> Book notes</span>
         <h3>{books.length} books, and the lessons I took from each.</h3>
@@ -40,25 +42,23 @@ const videoCount = (await getVideos()).length;
       </div>
     </article>
 
-    <article class="snap snap-yellow" aria-roledescription="slide" aria-label="4 of 6">
+    <article class="snap snap-yellow" aria-roledescription="slide">
       <div class="snap-copy">
-        <span class="snap-kicker"><Icon name="bulb" size={16} /> Trainings</span>
-        <h3>I run sessions for teams and students.</h3>
-        <ul class="snap-chips"><li>Personal finance</li><li>Time management</li><li>Goal setting</li></ul>
-        <a class="snap-link" href="#contact">Invite me to train your team <Icon name="arrow" size={16} sw={2.2} /></a>
+        <span class="snap-kicker"><Icon name="calc" size={16} /> For businesses</span>
+        <h3>Clean books, clear taxes, and numbers that help you grow.</h3>
+        <p>Financial reporting, tax planning and advisory for businesses in Nepal.</p>
+        <a class="snap-link" href="#services">See my services <Icon name="arrow" size={16} sw={2.2} /></a>
+      </div>
+      <div class="snap-ledger" aria-hidden="true">
+        <b>Year-end checklist</b>
+        <span>Compliance <i>✓</i></span>
+        <span>Books reconciled <i>✓</i></span>
+        <span>Tax filed on time <i>✓</i></span>
+        <span class="up">Growth plan <i><Icon name="chart" size={18} sw={2.4} /></i></span>
       </div>
     </article>
 
-    <article class="snap snap-navy" aria-roledescription="slide" aria-label="5 of 6">
-      <div class="snap-copy">
-        <span class="snap-kicker"><Icon name="mountain" size={16} /> Off the clock</span>
-        <h3>Music on, boots laced, trail ahead.</h3>
-        <p>Away from the numbers, you'll find me humming along to the latest tunes or out on a hike.</p>
-      </div>
-      <svg class="snap-ridge" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L90 90 L150 140 L250 30 L340 120 L410 70 L500 150 L600 60 L600 200Z"/><path class="far" d="M0 200 L70 140 L180 80 L260 150 L380 60 L470 130 L600 100 L600 200Z"/></svg>
-    </article>
-
-    <article class="snap snap-steps" aria-roledescription="slide" aria-label="6 of 6">
+    <article class="snap snap-steps" aria-roledescription="slide">
       <div class="snap-copy">
         <span class="snap-kicker">My way of working</span>
         <h3 class="snap-bbb"><span>Begin. <Steps n={1} /></span><span>Build. <Steps n={2} /></span><span>Beyond. <Steps n={3} /></span></h3>
@@ -69,7 +69,7 @@ const videoCount = (await getVideos()).length;
 
   <div class="snaps-nav">
     <button class="snaps-btn" data-dir="-1" aria-label="Previous slide"><Icon name="back" size={18} sw={2.2} /></button>
-    <div class="snaps-dots">{[...Array(6)].map((_, i) => <button aria-label={`Go to slide ${i + 1}`}><i></i></button>)}</div>
+    <div class="snaps-dots">{[...Array(5)].map((_, i) => <button aria-label={`Go to slide ${i + 1}`}><i></i></button>)}</div>
     <button class="snaps-btn" data-dir="1" aria-label="Next slide"><Icon name="arrow" size={18} sw={2.2} /></button>
   </div>
 </section>
