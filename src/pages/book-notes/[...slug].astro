@@ -20,7 +20,11 @@ const light = d.colour === 'yellow';
 <Base title={`${d.title} · Book notes`} description={d.summary} current="Book Notes">
   <div class="note-layout">
     <aside class="note-side">
-      <div class="cover" style={`background:${BRAND_COLOURS[d.colour]}${light ? ';color:#0c0c0c' : ''}`}><b>{d.title}</b><small>{d.author}</small></div>
+      {d.cover ? (
+        <img class="cover" src={d.cover} alt={`Cover of ${d.title}`} style="padding:0;width:100%;height:auto;object-fit:cover" />
+      ) : (
+        <div class="cover" style={`background:${BRAND_COLOURS[d.colour]}${light ? ';color:#0c0c0c' : ''}`}><b>{d.title}</b><small>{d.author}</small></div>
+      )}
       <ul class="facts">
         <li><span>Author</span><span>{d.author}</span></li>
         {d.published && <li><span>Published</span><span>{d.published}</span></li>}

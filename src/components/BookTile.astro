@@ -7,7 +7,11 @@ const d = entry.data;
 const light = d.colour === 'yellow';
 ---
 <a class="book" href={`/book-notes/${entry.id}/`} data-cat={d.category}>
-  <div class="cover" style={`background:${BRAND_COLOURS[d.colour]}${light ? ';color:#0c0c0c' : ''}`}><b>{d.title}</b><small>{d.author}</small></div>
+  {d.cover ? (
+    <img class="cover" src={d.cover} alt={`Cover of ${d.title}`} style="padding:0;width:100%;height:auto;object-fit:cover" />
+  ) : (
+    <div class="cover" style={`background:${BRAND_COLOURS[d.colour]}${light ? ';color:#0c0c0c' : ''}`}><b>{d.title}</b><small>{d.author}</small></div>
+  )}
   <h4>{d.title}{d.draft && <span class="tag draft">Draft</span>}</h4>
   <p>{d.author} · {d.category}</p>
   {rating && d.rating && <p class="stars" aria-label={`Rated ${d.rating} out of 5`}>{'★'.repeat(d.rating)}{'☆'.repeat(5 - d.rating)}</p>}

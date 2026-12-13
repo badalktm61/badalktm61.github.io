@@ -49,6 +49,7 @@ content:
           - { name: build, label: Build, type: text }
           - { name: beyond, label: Beyond, type: text }
       - { name: link, label: Link to buy (optional), type: string }
+      - { name: cover, label: Cover image (optional), type: image }
       - { name: colour, label: Cover colour, type: select, default: purple, options: { values: [purple, royal, navy, black, yellow, sky, rust, lilac, cocoa, maroon] } }
       - { name: date, label: Date added, type: date, required: true }
       - { name: draft, label: Draft (hidden from the live site), type: boolean, default: true }

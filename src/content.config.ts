@@ -32,6 +32,7 @@ const books = defineCollection({
       .object({ begin: z.string(), build: z.string(), beyond: z.string() })
       .optional(),
     link: z.string().url().optional(),
+    cover: z.string().optional(),
     colour: colour.default('purple'),
     date: z.coerce.date(),
     draft: z.boolean().default(false),
