@@ -7,6 +7,9 @@ import ArticleArt from '../components/ArticleArt.astro';
 import BookTile from '../components/BookTile.astro';
 import Empty from '../components/Empty.astro';
 import Socials from '../components/Socials.astro';
+import VideoGallery from '../components/VideoGallery.astro';
+import { getVideos } from '../lib/content';
+import { YOUTUBE_URL } from '../consts';
 import { getArticles, getBooks, readingTime } from '../lib/content';
 
 const articles = await getArticles();
@@ -14,6 +17,7 @@ const books = await getBooks();
 const [featured, ...rest] = articles;
 const list = rest.slice(0, 3);
 const enc = encodeURIComponent;
+const hasVideos = (await getVideos()).length > 0;
 ---
 <Base>
   <section class="hero">
@@ -70,6 +74,13 @@ const enc = encodeURIComponent;
           <Socials />
         </Empty>
       )}
+    </div>
+  </section>
+
+  <section class="block" id="videos" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">Watch</span><h2>Latest videos</h2><p class="sub">Quick, practical lessons from YouTube and TikTok. Press play to watch right here.</p></div>{hasVideos ? <a class="more" href="/videos/">All videos →</a> : <a class="more" href={YOUTUBE_URL} target="_blank" rel="noopener">YouTube channel ↗</a>}</div>
+      <VideoGallery limitWide={3} limitShort={5} />
     </div>
   </section>
 

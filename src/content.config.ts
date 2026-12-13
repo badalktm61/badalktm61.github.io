@@ -38,4 +38,19 @@ const books = defineCollection({
   }),
 });
 
-export const collections = { articles, books };
+const videos = defineCollection({
+  loader: glob({ pattern: '**/*.{md,yml,yaml}', base: './src/content/videos' }),
+  schema: z.object({
+    title: z.string(),
+    // Paste the full link to a YouTube video/short or a TikTok video.
+    url: z
+      .string()
+      .url()
+      .refine((u) => /youtube\.com|youtu\.be|tiktok\.com/.test(u), 'Must be a YouTube or TikTok link'),
+    date: z.coerce.date(),
+    level: z.enum(LEVELS).optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { articles, books, videos };

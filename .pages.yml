@@ -53,3 +53,19 @@ content:
       - { name: date, label: Date added, type: date, required: true }
       - { name: draft, label: Draft (hidden from the live site), type: boolean, default: true }
       - { name: body, label: Key ideas and notes, type: rich-text }
+
+  - name: videos
+    label: Videos
+    type: collection
+    path: src/content/videos
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: url, label: "Video link (YouTube or TikTok)", type: string, required: true, description: "Paste the full link, e.g. https://www.youtube.com/watch?v=... or https://www.tiktok.com/@badalbabubhattarai/video/..." }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: level, label: Level (optional), type: select, options: { values: [Begin, Build, Beyond] } }
+      - { name: draft, label: Draft (hidden from the live site), type: boolean, default: false }

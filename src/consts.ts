@@ -17,9 +17,10 @@ export const CONTACT = {
 
 // Leave a url empty ('') to hide that icon.
 export const SOCIALS = [
+  { name: 'YouTube', url: 'https://www.youtube.com/@badalbabubhattarai' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@badalbabubhattarai' },
+  { name: 'Instagram', url: 'https://www.instagram.com/badalbabubhattarai/' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/ca-bbb/' },
-  { name: 'Instagram', url: 'https://www.instagram.com/mr_bcube/' },
-  { name: 'TikTok', url: '' }, // TODO: add TikTok profile link, e.g. https://www.tiktok.com/@yourname
 ].filter((s) => s.url);
 
 export const TOPICS = ['Accounting & Tax', 'Business & Finance', 'Life & Growth'] as const;
@@ -50,3 +51,6 @@ export const BRAND_COLOURS = {
   cocoa: '#342118',
   maroon: '#5e030b',
 } as const;
+
+export const YOUTUBE_URL = 'https://www.youtube.com/@badalbabubhattarai';
+export const TIKTOK_URL = 'https://www.tiktok.com/@badalbabubhattarai';

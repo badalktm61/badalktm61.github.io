@@ -1,0 +1,26 @@
+---
+// A video that loads the real player only when clicked, so pages stay fast.
+import type { CollectionEntry } from 'astro:content';
+import type { VideoInfo } from '../lib/content';
+import Icon from './Icon.astro';
+import Level from './Level.astro';
+import Mark from './Mark.astro';
+interface Props { entry: CollectionEntry<'videos'>; info: VideoInfo }
+const { entry, info } = Astro.props;
+const d = entry.data;
+const src = info.platform === 'youtube'
+  ? `https://www.youtube-nocookie.com/embed/${info.id}?autoplay=1&rel=0`
+  : `https://www.tiktok.com/player/v1/${info.id}?autoplay=1&rel=0&description=0&music_info=0`;
+const thumb = info.platform === 'youtube' ? `https://i.ytimg.com/vi/${info.id}/hqdefault.jpg` : null;
+---
+<figure class:list={['video', info.vertical ? 'vertical' : 'wide', info.platform]}>
+  <button class="video-frame" type="button" data-src={src} aria-label={`Play: ${d.title}`}>
+    {thumb ? <img src={thumb} alt="" loading="lazy" onerror="this.remove()" /> : <span class="video-brand"><Mark /></span>}
+    <span class="video-platform"><Icon name={info.platform === 'youtube' ? 'YouTube' : 'TikTok'} size={14} />{info.platform === 'youtube' ? (info.vertical ? 'Short' : 'YouTube') : 'TikTok'}</span>
+    <span class="video-play"><Icon name="Play" size={26} /></span>
+  </button>
+  <figcaption>
+    <span class="video-title">{d.title}</span>
+    <span class="meta">{d.level && <Level level={d.level} />}<a href={d.url} target="_blank" rel="noopener">Watch on {info.platform === 'youtube' ? 'YouTube' : 'TikTok'} ↗</a></span>
+  </figcaption>
+</figure>

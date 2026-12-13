@@ -1,0 +1,14 @@
+<script>
+  // Swap the preview for the real player on click.
+  document.querySelectorAll<HTMLButtonElement>('.video-frame').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = btn.dataset.src!;
+      iframe.title = btn.getAttribute('aria-label') ?? 'Video';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.className = 'video-iframe';
+      btn.replaceWith(iframe);
+    }, { once: true });
+  });
+</script>

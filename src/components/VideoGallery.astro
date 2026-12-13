@@ -1,0 +1,32 @@
+---
+import VideoCard from './VideoCard.astro';
+import VideoScript from './VideoScript.astro';
+import Empty from './Empty.astro';
+import Icon from './Icon.astro';
+import { getVideos } from '../lib/content';
+import { YOUTUBE_URL, TIKTOK_URL } from '../consts';
+interface Props { limitWide?: number; limitShort?: number }
+const { limitWide = Infinity, limitShort = Infinity } = Astro.props;
+const videos = await getVideos();
+const wide = videos.filter((v) => !v.info.vertical).slice(0, limitWide);
+const shorts = videos.filter((v) => v.info.vertical).slice(0, limitShort);
+---
+{videos.length === 0 ? (
+  <Empty icon="Play" title="Videos are on the way" text="Short, practical videos on accounting, tax and money. Subscribe so you don't miss the first one.">
+    <div class="cta" style="justify-content:center">
+      <a class="btn" href={YOUTUBE_URL} target="_blank" rel="noopener"><Icon name="YouTube" size={18} /> Subscribe on YouTube</a>
+      <a class="btn ghost" href={TIKTOK_URL} target="_blank" rel="noopener"><Icon name="TikTok" size={16} /> Follow on TikTok</a>
+    </div>
+  </Empty>
+) : (
+  <>
+    {wide.length > 0 && <div class="videos-wide">{wide.map((v) => <VideoCard {...v} />)}</div>}
+    {shorts.length > 0 && (
+      <>
+        {wide.length > 0 && <h3 class="videos-sub">Short videos</h3>}
+        <div class="videos-short">{shorts.map((v) => <VideoCard {...v} />)}</div>
+      </>
+    )}
+    <VideoScript />
+  </>
+)}

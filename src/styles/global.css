@@ -374,3 +374,29 @@ footer.site .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 footer.site .socials{margin-top:4px}
 .aside .mini .btn{white-space:nowrap;justify-content:center;font-size:14px;padding:12px 14px}
 .byline img,.author img{object-position:center}
+
+/* ---------- Videos ---------- */
+.videos-wide{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.videos-short{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.videos-sub{font-size:22px;margin:48px 0 20px}
+.video{margin:0;display:flex;flex-direction:column;gap:12px}
+.video-frame,.video-iframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:0;padding:0;display:block;background:linear-gradient(135deg,#462871,#0042d6)}
+.video.vertical .video-frame,.video.vertical .video-iframe{aspect-ratio:9/16}
+.video-frame{cursor:pointer;color:#fff}
+.video-frame img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.video-frame:hover img{transform:scale(1.04)}
+.video-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,12,0) 50%,rgba(12,12,12,.45))}
+.video.tiktok .video-frame{background:linear-gradient(160deg,#462871 0%,#0a1839 100%)}
+.video-brand{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.18)}
+.video-brand svg{width:60%}
+.video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--yellow);color:var(--black);display:grid;place-items:center;z-index:1;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);transition:transform .2s}
+.video-play svg{margin-left:3px}
+.video-frame:hover .video-play{transform:translate(-50%,-50%) scale(1.08)}
+.video-platform{position:absolute;left:12px;top:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;font:600 12px var(--font);padding:5px 10px;border-radius:999px;background:rgba(12,12,12,.6);color:#fff;backdrop-filter:blur(6px)}
+.video figcaption{display:flex;flex-direction:column;gap:6px}
+.video-title{font-weight:600;color:var(--ink);font-size:17px;line-height:1.3}
+.video.vertical .video-title{font-size:15px}
+.video .meta a{color:var(--primary);font-weight:600}
+.video .meta a:hover{text-decoration:underline}
+@media (max-width:980px){.videos-wide{grid-template-columns:repeat(2,1fr)}.videos-short{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.videos-wide{grid-template-columns:1fr}.videos-short{grid-template-columns:repeat(2,1fr);gap:14px}}
