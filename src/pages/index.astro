@@ -80,7 +80,7 @@ const hasVideos = (await getVideos()).length > 0;
   <section class="block" id="videos" style="padding-top:0">
     <div class="wrap">
       <div class="head"><div><span class="eyebrow">Watch</span><h2>Latest videos</h2><p class="sub">Quick, practical lessons from YouTube and TikTok. Press play to watch right here.</p></div>{hasVideos ? <a class="more" href="/videos/">All videos →</a> : <a class="more" href={YOUTUBE_URL} target="_blank" rel="noopener">YouTube channel ↗</a>}</div>
-      <VideoGallery limitWide={3} limitShort={5} />
+      <VideoGallery limitWide={3} limitShort={6} />
     </div>
   </section>
 

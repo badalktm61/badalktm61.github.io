@@ -68,4 +68,5 @@ content:
       - { name: url, label: "Video link (YouTube or TikTok)", type: string, required: true, description: "Paste the full link, e.g. https://www.youtube.com/watch?v=... or https://www.tiktok.com/@badalbabubhattarai/video/..." }
       - { name: date, label: Date, type: date, required: true }
       - { name: level, label: Level (optional), type: select, options: { values: [Begin, Build, Beyond] } }
+      - { name: featured, label: Featured (shown first), type: boolean, default: false }
       - { name: draft, label: Draft (hidden from the live site), type: boolean, default: false }

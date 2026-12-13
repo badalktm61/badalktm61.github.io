@@ -49,6 +49,8 @@ const videos = defineCollection({
       .refine((u) => /youtube\.com|youtu\.be|tiktok\.com/.test(u), 'Must be a YouTube or TikTok link'),
     date: z.coerce.date(),
     level: z.enum(LEVELS).optional(),
+    // Featured videos are shown first.
+    featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

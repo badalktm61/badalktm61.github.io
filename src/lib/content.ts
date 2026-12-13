@@ -42,7 +42,9 @@ export function parseVideo(url: string): VideoInfo | null {
 }
 
 export async function getVideos() {
-  const all = (await getCollection('videos', visible)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const all = (await getCollection('videos', visible)).sort(
+    (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.date.valueOf() - a.data.date.valueOf(),
+  );
   return all
     .map((entry) => ({ entry, info: parseVideo(entry.data.url) }))
     .filter((v): v is { entry: CollectionEntry<'videos'>; info: VideoInfo } => v.info !== null);
