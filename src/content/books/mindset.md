@@ -7,8 +7,7 @@ summary: "How you see your own ability shapes how far you go: lessons through a 
 colour: sky
 cover: /images/mindset.jpg
 date: 2026-12-13
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 Ever met someone who's brilliant on paper but falls apart after one bad result? And someone else, less gifted maybe, who just keeps getting better? As a Chartered Accountant, I've seen both, in exam halls, in audit teams and in boardrooms. This book explains the difference with one simple idea: what you believe about your own ability. Here are the lessons that stayed with me, and how I see each one in my work.
