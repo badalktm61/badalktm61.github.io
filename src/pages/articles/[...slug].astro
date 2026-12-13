@@ -29,7 +29,7 @@ const url = new URL(Astro.url.pathname, Astro.site).toString();
       <h1>{d.title}</h1>
       <p class="dek">{d.description}</p>
       <div class="byline">
-        <img src="/images/portrait.jpg" alt="">
+        <img src="/images/headshot.jpg" alt="">
         <span><b>Badal Babu Bhattarai</b> · <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time></span>
         <span>·</span><Level level={d.level} /><span>·</span><span>{readingTime(entry)} min read</span>
       </div>
@@ -48,7 +48,7 @@ const url = new URL(Astro.url.pathname, Astro.site).toString();
         <Content />
 
         <div class="author">
-          <img src="/images/portrait.jpg" alt="">
+          <img src="/images/headshot.jpg" alt="">
           <div><h4>Written by Badal Babu Bhattarai</h4><p>Chartered Accountant based in Bhaktapur, Nepal. I write to make accounting, tax and money simple to understand. <a href="/about/" style="color:var(--primary);font-weight:600">More about me →</a></p></div>
         </div>
         {(older || newer) && (
