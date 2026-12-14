@@ -580,3 +580,5 @@ footer.site .socials{margin-top:4px}
 .quote figcaption small{color:var(--muted);font-size:13px}
 .quote .draft-tag{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;background:var(--yellow);color:var(--ink);padding:3px 10px;border-radius:99px}
 @media (max-width:900px){.quotes{grid-template-columns:1fr}}
+.hire.solo{grid-template-columns:1fr;text-align:center;justify-items:center}
+.hire.solo p{max-width:560px;margin-left:auto;margin-right:auto}
