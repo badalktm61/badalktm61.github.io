@@ -2,13 +2,16 @@
 // Kind words from clients and trainees. Hidden until at least one is published.
 import Icon from './Icon.astro';
 import { getTestimonials } from '../lib/content';
-const items = (await getTestimonials()).slice(0, 6);
+interface Props { limit?: number; more?: string }
+const { limit = 6, more } = Astro.props;
+const all = await getTestimonials();
+const items = all.slice(0, limit);
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 ---
 {items.length > 0 && (
   <section class="block tint" id="testimonials">
     <div class="wrap">
-      <div class="head"><div><span class="eyebrow">Kind words</span><h2>What people say</h2></div></div>
+      <div class="head"><div><span class="eyebrow">Kind words</span><h2>What people say</h2></div>{more && all.length > limit && <a class="more" href={more}>Read all {all.length} →</a>}</div>
       <div class="quotes">
         {items.map((t) => (
           <figure class="quote">
@@ -17,6 +20,7 @@ const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join
             <figcaption>
               {t.data.photo ? <img src={t.data.photo} alt="" width="44" height="44" loading="lazy" /> : <span class="avatar">{initials(t.data.name)}</span>}
               <span><b>{t.data.name}</b>{t.data.role && <small>{t.data.role}</small>}</span>
+              {t.data.linkedin && <a class="q-in" href={t.data.linkedin} target="_blank" rel="noopener" aria-label={`${t.data.name} on LinkedIn`}><Icon name="LinkedIn" size={16} /></a>}
               {t.data.draft && <em class="draft-tag">Sample</em>}
             </figcaption>
           </figure>

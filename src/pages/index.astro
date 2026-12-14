@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import Socials from '../components/Socials.astro';
 import Snapshots from '../components/Snapshots.astro';
 import ContactSection from '../components/ContactSection.astro';
+import Testimonials from '../components/Testimonials.astro';
 ---
 <Base>
   <section class="hero">
@@ -25,6 +26,8 @@ import ContactSection from '../components/ContactSection.astro';
   <section class="block snaps-home">
     <div class="wrap"><Snapshots only={['podcast', 'articles', 'books', 'tiktok', 'services', 'speaking']} /></div>
   </section>
+
+  <Testimonials limit={3} more="/services/#testimonials" />
 
   <ContactSection />
 </Base>

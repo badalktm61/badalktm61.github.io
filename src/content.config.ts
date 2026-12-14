@@ -66,6 +66,8 @@ const testimonials = defineCollection({
     role: z.string().optional(),
     quote: z.string(),
     photo: z.string().optional(),
+    // Link to the person's LinkedIn profile (optional).
+    linkedin: z.string().url().optional(),
     date: z.coerce.date(),
     draft: z.boolean().default(false),
   }),

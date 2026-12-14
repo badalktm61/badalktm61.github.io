@@ -601,3 +601,5 @@ footer.site .socials{margin-top:4px}
 .snap-cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 @media (max-width:820px){.snap-cover{flex:none;width:100%;order:-1;transform:none}}
 .svc-head .cta{margin-top:26px}
+.quote .q-in{margin-left:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#0a66c2;border:1px solid var(--line);flex:none;transition:background .2s}
+.quote .q-in:hover{background:#eef4fb}

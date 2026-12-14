@@ -87,5 +87,6 @@ content:
       - { name: role, label: "Role (e.g. Business owner, Kathmandu)", type: string }
       - { name: quote, label: Quote, type: text, required: true, description: "Only publish quotes you have permission to share." }
       - { name: photo, label: Photo (optional), type: image }
+      - { name: linkedin, label: LinkedIn profile link (optional), type: string, description: "e.g. https://www.linkedin.com/in/their-name" }
       - { name: date, label: Date, type: date, required: true }
       - { name: draft, label: Draft (hidden from the live site), type: boolean, default: false }
