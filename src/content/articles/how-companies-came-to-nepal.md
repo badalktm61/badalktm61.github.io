@@ -6,8 +6,7 @@ topic: Business & Finance
 level: Begin
 colour: purple
 image: /images/articles/how-companies-came-to-nepal.jpg
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 In this story, we look at how companies came to Nepal, and why almost every chapter of that story was written somewhere else first.
