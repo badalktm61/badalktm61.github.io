@@ -7,8 +7,7 @@ summary: "Care less about more things, and more about the few that matter: lesso
 colour: rust
 cover: /images/the-subtle-art.jpg
 date: 2026-12-14
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 Have you ever tried to keep everyone happy, answer every message and win every argument, all at the same time? Well, I have. And it's exhausting. This book makes a simple point: you only have so much care to give, so spend it wisely. Behind the loud title, it's a practical book about values, responsibility and choosing your struggles. Here are the lessons that stayed with me, and how I see each one in my work.
