@@ -8,19 +8,15 @@ import { getBooks, getVideos } from '../lib/content';
 const books = (await getBooks()).filter((b) => b.data.cover);
 const videoCount = (await getVideos()).length;
 const PODCAST_ID = 'Lx-EKYdU0-4';
+const ALL = ['podcast', 'speaking', 'tiktok', 'books', 'services', 'steps'];
+interface Props { only?: string[] }
+const { only } = Astro.props;
+const shown = only ?? ALL;
+const show = (k: string) => shown.includes(k);
 ---
 <section class="snaps" aria-roledescription="carousel" aria-label="Snapshots">
   <div class="snaps-track" tabindex="0">
-    <article class="snap snap-stage" aria-roledescription="slide">
-      <div class="snap-copy">
-        <span class="snap-kicker"><Icon name="mic" size={16} /> Public speaking &amp; training</span>
-        <h3>I speak and run trainings on money and personal growth.</h3>
-        <ul class="snap-chips"><li>Personal finance</li><li>Time management</li><li>Goal setting</li></ul>
-        <a class="snap-link" href="#contact">Invite me to speak <Icon name="arrow" size={16} sw={2.2} /></a>
-      </div>
-      <div class="snap-mic" aria-hidden="true"><span class="beam"></span><Icon name="mic" size={150} sw={1.2} /></div>
-    </article>
-
+    {show('podcast') && (
     <article class="snap snap-podcast" aria-roledescription="slide">
       <div class="snap-copy">
         <span class="snap-kicker"><Icon name="YouTube" size={16} /> Podcast</span>
@@ -33,7 +29,21 @@ const PODCAST_ID = 'Lx-EKYdU0-4';
         <i><Icon name="Play" size={30} /></i>
       </button>
     </article>
+    )}
+    {show('speaking') && (
+    <article class="snap snap-stage" aria-roledescription="slide">
+      <div class="snap-copy">
+        <span class="snap-kicker"><Icon name="mic" size={16} /> Public speaking &amp; training</span>
+        <h3>I speak and run trainings on money and personal growth.</h3>
+        <ul class="snap-chips"><li>Personal finance</li><li>Time management</li><li>Goal setting</li></ul>
+        <a class="snap-link" href="/about/#contact">Invite me to speak <Icon name="arrow" size={16} sw={2.2} /></a>
+      </div>
+      <div class="snap-mic" aria-hidden="true"><span class="beam"></span><Icon name="mic" size={150} sw={1.2} /></div>
+    </article>
+    )}
 
+
+    {show('tiktok') && (
     <article class="snap snap-purple" aria-roledescription="slide">
       <div class="snap-copy">
         <span class="snap-kicker"><Icon name="Play" size={16} /> On TikTok</span>
@@ -43,7 +53,9 @@ const PODCAST_ID = 'Lx-EKYdU0-4';
       </div>
       <div class="snap-phone" aria-hidden="true"><span>How to read an audit report</span><i><Icon name="Play" size={26} /></i></div>
     </article>
+    )}
 
+    {show('books') && (
     <article class="snap snap-books" aria-roledescription="slide">
       <div class="snap-copy">
         <span class="snap-kicker"><Icon name="book" size={16} /> Book notes</span>
@@ -55,13 +67,15 @@ const PODCAST_ID = 'Lx-EKYdU0-4';
         {books.slice(0, 4).map((b) => <img src={b.data.cover} alt="" loading="lazy" />)}
       </div>
     </article>
+    )}
 
+    {show('services') && (
     <article class="snap snap-yellow" aria-roledescription="slide">
       <div class="snap-copy">
         <span class="snap-kicker"><Icon name="calc" size={16} /> For businesses</span>
         <h3>Clean books, clear taxes, and numbers that help you grow.</h3>
         <p>Financial reporting, tax planning and advisory for businesses in Nepal.</p>
-        <a class="snap-link" href="#services">See my services <Icon name="arrow" size={16} sw={2.2} /></a>
+        <a class="snap-link" href="/about/#services">See my services <Icon name="arrow" size={16} sw={2.2} /></a>
       </div>
       <div class="snap-ledger" aria-hidden="true">
         <b>Year-end checklist</b>
@@ -71,7 +85,9 @@ const PODCAST_ID = 'Lx-EKYdU0-4';
         <span class="up">Growth plan <i><Icon name="chart" size={18} sw={2.4} /></i></span>
       </div>
     </article>
+    )}
 
+    {show('steps') && (
     <article class="snap snap-steps" aria-roledescription="slide">
       <div class="snap-copy">
         <span class="snap-kicker">My way of working</span>
@@ -79,11 +95,12 @@ const PODCAST_ID = 'Lx-EKYdU0-4';
         <a class="snap-link" href="/#journey">Start here <Icon name="arrow" size={16} sw={2.2} /></a>
       </div>
     </article>
+    )}
   </div>
 
   <div class="snaps-nav">
     <button class="snaps-btn" data-dir="-1" aria-label="Previous slide"><Icon name="back" size={18} sw={2.2} /></button>
-    <div class="snaps-dots">{[...Array(6)].map((_, i) => <button aria-label={`Go to slide ${i + 1}`}><i></i></button>)}</div>
+    <div class="snaps-dots">{shown.map(() => 0).map((_, i) => <button aria-label={`Go to slide ${i + 1}`}><i></i></button>)}</div>
     <button class="snaps-btn" data-dir="1" aria-label="Next slide"><Icon name="arrow" size={18} sw={2.2} /></button>
   </div>
 </section>

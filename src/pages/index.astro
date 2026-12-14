@@ -9,6 +9,7 @@ import Empty from '../components/Empty.astro';
 import Socials from '../components/Socials.astro';
 import VideoGallery from '../components/VideoGallery.astro';
 import CurrentlyReading from '../components/CurrentlyReading.astro';
+import Snapshots from '../components/Snapshots.astro';
 import { getVideos } from '../lib/content';
 import { YOUTUBE_URL } from '../consts';
 import { getArticles, getBooks, readingTime } from '../lib/content';
@@ -35,6 +36,10 @@ const hasVideos = (await getVideos()).length > 0;
       </div>
       <div class="photo"><img src="/images/portrait.jpg" width="1000" height="1080" alt="Badal Babu Bhattarai, Chartered Accountant" fetchpriority="high"></div>
     </div>
+  </section>
+
+  <section class="block snaps-home">
+    <div class="wrap"><Snapshots only={['podcast', 'speaking', 'tiktok', 'services']} /></div>
   </section>
 
   <section class="block" id="journey" style="padding-top:24px">
