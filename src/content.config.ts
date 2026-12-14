@@ -14,6 +14,8 @@ const articles = defineCollection({
     topic: z.enum(TOPICS),
     level: z.enum(LEVELS),
     colour: colour.default('purple'),
+    // Optional picture for the article's card and header (wide, about 16:9).
+    image: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

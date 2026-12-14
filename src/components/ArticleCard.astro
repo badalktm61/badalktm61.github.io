@@ -8,7 +8,7 @@ const { entry } = Astro.props;
 const d = entry.data;
 ---
 <a class="card" href={`/articles/${entry.id}/`} data-level={d.level} data-topic={d.topic}>
-  <ArticleArt colour={d.colour} />
+  <ArticleArt colour={d.colour} image={d.image} />
   <div class="body">
     <div><span class="tag">{d.topic}</span>{d.draft && <span class="tag draft">Draft</span>}</div>
     <h3>{d.title}</h3>

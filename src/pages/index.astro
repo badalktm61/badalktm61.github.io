@@ -62,14 +62,14 @@ const hasVideos = (await getVideos()).length > 0;
       {featured ? (
         <div class="articles">
           <a class="feature" href={`/articles/${featured.id}/`}>
-            <ArticleArt colour={featured.data.colour} />
+            <ArticleArt colour={featured.data.colour} image={featured.data.image} />
             <div class="body"><span class="tag">{featured.data.topic}</span><h3>{featured.data.title}</h3><p>{featured.data.description}</p>
               <div class="meta"><Level level={featured.data.level} /><span>·</span><span>{readingTime(featured)} min read</span></div></div>
           </a>
           <div class="list">
             {list.map((a) => (
               <a class="item" href={`/articles/${a.id}/`}>
-                <ArticleArt colour={a.data.colour} class="thumb" />
+                <ArticleArt colour={a.data.colour} image={a.data.image} class="thumb" />
                 <div><span class="tag">{a.data.topic}</span><h4>{a.data.title}</h4><div class="meta"><Level level={a.data.level} /><span>·</span><span>{readingTime(a)} min read</span></div></div>
               </a>
             ))}

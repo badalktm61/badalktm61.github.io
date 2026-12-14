@@ -5,6 +5,7 @@ date: 2026-12-14
 topic: Business & Finance
 level: Begin
 colour: purple
+image: /images/articles/how-companies-came-to-nepal.jpg
 # Draft until reviewed. Set to false to publish.
 draft: true
 ---

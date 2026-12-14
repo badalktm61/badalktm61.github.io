@@ -22,6 +22,7 @@ content:
       - { name: topic, label: Topic, type: select, required: true, options: { values: ["Accounting & Tax", "Business & Finance", "Life & Growth"] } }
       - { name: level, label: Level, type: select, required: true, options: { values: [Begin, Build, Beyond] } }
       - { name: colour, label: Card colour, type: select, default: purple, options: { values: [purple, royal, navy, black, yellow, sky, rust, lilac, cocoa, maroon] } }
+      - { name: image, label: Cover image (optional), type: image, description: "A wide picture (about 16:9) for the article's card and header. Leave empty to use the brand colour." }
       - { name: draft, label: Draft (hidden from the live site), type: boolean, default: true }
       - { name: body, label: Article, type: rich-text }
 

@@ -22,7 +22,7 @@ const toc = headings.filter((h) => h.depth === 2);
 const related = all.filter((a) => a.id !== entry.id && (a.data.topic === d.topic || a.data.level === d.level)).slice(0, 3);
 const url = new URL(Astro.url.pathname, Astro.site).toString();
 ---
-<Base title={d.title} description={d.description} current="Articles">
+<Base title={d.title} description={d.description} current="Articles" image={d.image}>
   <article>
     <header class="post-head">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/articles/">Articles</a><span>/</span><span>{d.topic}</span></nav>
@@ -34,7 +34,7 @@ const url = new URL(Astro.url.pathname, Astro.site).toString();
         <span>·</span><Level level={d.level} /><span>·</span><span>{readingTime(entry)} min read</span>
       </div>
     </header>
-    <div class="post-art"><ArticleArt colour={d.colour} class="banner" /></div>
+    <div class="post-art"><ArticleArt colour={d.colour} image={d.image} class="banner" /></div>
 
     <div class="post-layout">
       {toc.length > 0 ? (
