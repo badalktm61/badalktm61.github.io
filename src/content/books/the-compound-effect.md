@@ -7,8 +7,7 @@ summary: "Small choices, made consistently, add up to big results: lessons throu
 colour: maroon
 cover: /images/the-compound-effect.jpg
 date: 2026-12-14
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 Would you rather have three million dollars today, or a single penny that doubles every day for a month? Most people grab the three million. But the penny ends up worth over five million by day 31. And here's the catch: for the first few weeks, it looks like a terrible deal. That's the whole idea of this book. As a Chartered Accountant, I explain compound interest all the time. Darren Hardy applies the same maths to habits, health and success. Here are the lessons that stayed with me.

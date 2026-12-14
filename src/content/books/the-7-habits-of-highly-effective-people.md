@@ -7,8 +7,7 @@ summary: "Character first, then technique: lessons through a Chartered Accountan
 colour: rust
 cover: /images/the-7-habits.jpg
 date: 2026-12-14
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 Most productivity books give you tricks. This one asks you to start with character. Stephen Covey argues that lasting success comes from principles like responsibility, integrity and fairness, and that quick techniques without those foundations don't last. The book has been around for over thirty years, and it still holds up. The first three habits are about managing yourself, the next three are about working with others, and the last one keeps everything running. Here's how I see each one in my work.

@@ -7,8 +7,7 @@ summary: "How to build wealth and stay happy while doing it: lessons through a C
 colour: navy
 cover: /images/the-almanack.jpg
 date: 2026-12-14
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 What if getting rich and being happy were both skills you could learn? That's the idea behind this book. Naval Ravikant is an investor and entrepreneur who never wrote a book himself. Eric Jorgenson collected his tweets, podcasts and essays and organised them into one short guide. It reads like a conversation with someone who has thought hard about money and life. Here are the lessons that stayed with me, and how I see each one in my work.
