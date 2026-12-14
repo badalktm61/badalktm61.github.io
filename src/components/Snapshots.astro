@@ -7,6 +7,7 @@ import { getBooks, getVideos } from '../lib/content';
 
 const books = (await getBooks()).filter((b) => b.data.cover);
 const videoCount = (await getVideos()).length;
+const PODCAST_ID = 'Lx-EKYdU0-4';
 ---
 <section class="snaps" aria-roledescription="carousel" aria-label="Snapshots">
   <div class="snaps-track" tabindex="0">
@@ -18,6 +19,19 @@ const videoCount = (await getVideos()).length;
         <a class="snap-link" href="#contact">Invite me to speak <Icon name="arrow" size={16} sw={2.2} /></a>
       </div>
       <div class="snap-mic" aria-hidden="true"><span class="beam"></span><Icon name="mic" size={150} sw={1.2} /></div>
+    </article>
+
+    <article class="snap snap-podcast" aria-roledescription="slide">
+      <div class="snap-copy">
+        <span class="snap-kicker"><Icon name="YouTube" size={16} /> Podcast</span>
+        <h3>Inside Conversation with CA Suraj Rajbahak.</h3>
+        <p>An honest chat on PRIME CA's podcast about the CA journey, work and growth.</p>
+        <a class="snap-link" href="/videos/">More conversations <Icon name="arrow" size={16} sw={2.2} /></a>
+      </div>
+      <button class="snap-video" type="button" data-yt={PODCAST_ID} aria-label="Play the podcast episode with CA Suraj Rajbahak">
+        <img src={`https://i.ytimg.com/vi/${PODCAST_ID}/hqdefault.jpg`} alt="" loading="lazy" onerror="this.remove()" />
+        <i><Icon name="Play" size={30} /></i>
+      </button>
     </article>
 
     <article class="snap snap-purple" aria-roledescription="slide">
@@ -69,7 +83,7 @@ const videoCount = (await getVideos()).length;
 
   <div class="snaps-nav">
     <button class="snaps-btn" data-dir="-1" aria-label="Previous slide"><Icon name="back" size={18} sw={2.2} /></button>
-    <div class="snaps-dots">{[...Array(5)].map((_, i) => <button aria-label={`Go to slide ${i + 1}`}><i></i></button>)}</div>
+    <div class="snaps-dots">{[...Array(6)].map((_, i) => <button aria-label={`Go to slide ${i + 1}`}><i></i></button>)}</div>
     <button class="snaps-btn" data-dir="1" aria-label="Next slide"><Icon name="arrow" size={18} sw={2.2} /></button>
   </div>
 </section>
@@ -104,7 +118,18 @@ const videoCount = (await getVideos()).length;
 
     dots.forEach((d, n) => d.addEventListener('click', () => go(n)));
     root.querySelectorAll<HTMLButtonElement>('.snaps-btn').forEach((b) => b.addEventListener('click', () => go(index + Number(b.dataset.dir))));
-    const pause = (p: boolean) => { paused = p; root.classList.toggle('paused', p); schedule(); };
+    const pause = (p: boolean) => { paused = p || root.classList.contains('playing'); root.classList.toggle('paused', paused); schedule(); };
+    // Play the podcast inside its slide, and stop the slideshow while it plays.
+    root.querySelectorAll<HTMLButtonElement>('.snap-video').forEach((btn) => btn.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0`;
+      frame.title = btn.getAttribute('aria-label') || 'Podcast episode';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      btn.replaceWith(Object.assign(document.createElement('div'), { className: 'snap-video playing' }));
+      root.querySelector('.snap-video.playing')!.append(frame);
+      root.classList.add('playing'); pause(true);
+    }));
     root.addEventListener('mouseenter', () => pause(true));
     root.addEventListener('mouseleave', () => pause(false));
     root.addEventListener('focusin', () => pause(true));
