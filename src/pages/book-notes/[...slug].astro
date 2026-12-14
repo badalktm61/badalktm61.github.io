@@ -17,7 +17,7 @@ const d = entry.data;
 const more = all.filter((b) => b.id !== entry.id).slice(0, 6);
 const light = d.colour === 'yellow';
 ---
-<Base title={`${d.title} · Book notes`} description={d.summary} current="Book Notes">
+<Base title={`${d.title} · Book notes`} description={d.summary} current="The Ledger">
   <div class="note-layout">
     <aside class="note-side">
       {d.cover ? (
@@ -32,11 +32,11 @@ const light = d.colour === 'yellow';
         {d.rating && <li><span>My rating</span><span class="stars">{'★'.repeat(d.rating)}{'☆'.repeat(5 - d.rating)}</span></li>}
       </ul>
       {d.link && <a class="btn" href={d.link} target="_blank" rel="noopener">Get the book <Icon name="arrow" size={16} sw={2.2} /></a>}
-      <a class="btn ghost" href="/book-notes/"><Icon name="back" size={16} sw={2.2} /> All book notes</a>
+      <a class="btn ghost" href="/ledger/#book-notes"><Icon name="back" size={16} sw={2.2} /> All book notes</a>
     </aside>
 
     <article class="prose">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/book-notes/">Book Notes</a><span>/</span><span>{d.title}</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/ledger/#book-notes">The Ledger</a><span>/</span><span>{d.title}</span></nav>
       <h1 class="note-title">{d.title}</h1>
       <p class="note-sub">{d.summary}</p>
 
@@ -65,7 +65,7 @@ const light = d.colour === 'yellow';
   {more.length > 0 && (
     <section class="block" style="padding-bottom:0">
       <div class="wrap">
-        <div class="head"><div><span class="eyebrow">More book notes</span><h2>You might also like</h2></div><a class="more" href="/book-notes/">Browse the library →</a></div>
+        <div class="head"><div><span class="eyebrow">More book notes</span><h2>You might also like</h2></div><a class="more" href="/ledger/#book-notes">Browse the library →</a></div>
         <div class="shelf">{more.map((b) => <BookTile entry={b} />)}</div>
       </div>
     </section>

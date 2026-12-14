@@ -1,0 +1,95 @@
+---
+// "The Ledger": articles, videos and book notes in one place.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import BookTile from '../components/BookTile.astro';
+import VideoGallery from '../components/VideoGallery.astro';
+import CurrentlyReading from '../components/CurrentlyReading.astro';
+import Empty from '../components/Empty.astro';
+import Socials from '../components/Socials.astro';
+import { getArticles, getBooks, getVideos } from '../lib/content';
+import { YOUTUBE_URL, TIKTOK_URL } from '../consts';
+const articles = await getArticles();
+const books = await getBooks();
+const videos = await getVideos();
+const cats = [...new Set(books.map((b) => b.data.category))].sort();
+const tabs = [
+  { id: 'articles', label: 'Articles', icon: 'pen', count: articles.length },
+  { id: 'videos', label: 'Videos', icon: 'Play', count: videos.length },
+  { id: 'book-notes', label: 'Book notes', icon: 'book', count: books.length },
+];
+---
+<Base title="The Ledger" current="The Ledger" description="Articles, videos and book notes on accounting, tax, money and growth by Badal Babu Bhattarai.">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">The Ledger</span>
+      <h1>Everything I write, record <span class="hl">and read</span>.</h1>
+      <p>A ledger is where an accountant keeps the record of everything. This one holds my articles, videos and book notes on accounting, tax, money and growth.</p>
+    </div>
+  </section>
+
+  <nav class="ledger-tabs" aria-label="Filter The Ledger">
+    <div class="wrap">
+      <button class="ltab" data-t="all" aria-pressed="true">All</button>
+      {tabs.map((t) => <button class="ltab" data-t={t.id} aria-pressed="false"><Icon name={t.icon} size={15} />{t.label}<span>{t.count}</span></button>)}
+    </div>
+  </nav>
+
+  <section class="block ledger-sec" id="articles" data-sec="articles">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow"><Icon name="pen" size={14} /> Articles</span><h2>Stories and guides</h2><p class="sub">Plain-English writing on accounting, tax and business in Nepal.</p></div></div>
+      {articles.length ? <div class="grid3">{articles.map((a) => <ArticleCard entry={a} />)}</div> : (
+        <Empty title="The first articles are on the way" text="Practical guides on accounting, tax and money are coming soon."><Socials /></Empty>
+      )}
+    </div>
+  </section>
+
+  <section class="block ledger-sec tint" id="videos" data-sec="videos">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow"><Icon name="Play" size={14} /> Videos</span><h2>Watch and learn</h2><p class="sub">Podcast conversations and short lessons. Press play to watch right here.</p></div>
+        <div class="cta ledger-follow"><a class="btn" href={YOUTUBE_URL} target="_blank" rel="noopener"><Icon name="YouTube" size={18} /> YouTube</a><a class="btn ghost" href={TIKTOK_URL} target="_blank" rel="noopener"><Icon name="TikTok" size={16} /> TikTok</a></div></div>
+      <VideoGallery />
+    </div>
+  </section>
+
+  <section class="block ledger-sec" id="book-notes" data-sec="book-notes">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow"><Icon name="book" size={14} /> Book notes</span><h2>Books that shaped how I think</h2><p class="sub">Key ideas from each book, read through a Chartered Accountant's eyes.</p></div></div>
+      <CurrentlyReading />
+      {cats.length > 1 && (
+        <div class="filters"><span class="label">Category</span>
+          <button class="chip bchip" data-v="" aria-pressed="true">All</button>
+          {cats.map((c) => <button class="chip bchip" data-v={c} aria-pressed="false">{c}</button>)}
+        </div>
+      )}
+      {books.length ? <div class="shelf lib" id="lib">{books.map((b) => <BookTile entry={b} rating />)}</div> : (
+        <Empty icon="book" title="Book notes coming soon" text="Summaries and key ideas from the books that shaped my thinking." />
+      )}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.ltab')];
+  const secs = [...document.querySelectorAll<HTMLElement>('.ledger-sec')];
+  function show(t: string, scroll = false) {
+    tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+    secs.forEach((s) => { s.hidden = t !== 'all' && s.dataset.sec !== t; });
+    if (scroll) document.querySelector('.ledger-tabs')?.scrollIntoView({ behavior: 'smooth' });
+  }
+  tabs.forEach((b) => b.addEventListener('click', () => {
+    show(b.dataset.t!, true);
+    history.replaceState(null, '', b.dataset.t === 'all' ? location.pathname : '#' + b.dataset.t);
+  }));
+  const h = location.hash.slice(1);
+  if (secs.some((s) => s.dataset.sec === h)) show(h, true);
+
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.bchip')];
+  chips.forEach((ch) => ch.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === ch)));
+    document.querySelectorAll<HTMLElement>('#lib .book').forEach((b) => {
+      b.style.display = !ch.dataset.v || b.dataset.cat === ch.dataset.v ? '' : 'none';
+    });
+  }));
+</script>

@@ -23,7 +23,7 @@ const show = (k: string) => shown.includes(k);
         <span class="snap-kicker"><Icon name="YouTube" size={16} /> Podcast</span>
         <h3>Inside Conversation with CA Suraj Rajbahak.</h3>
         <p>An honest chat on PRIME CA's podcast about the CA journey, work and growth.</p>
-        <a class="snap-link" href="/videos/">More conversations <Icon name="arrow" size={16} sw={2.2} /></a>
+        <a class="snap-link" href="/ledger/#videos">More conversations <Icon name="arrow" size={16} sw={2.2} /></a>
       </div>
       <button class="snap-video" type="button" data-yt={PODCAST_ID} aria-label="Play the podcast episode with CA Suraj Rajbahak">
         <img src={`https://i.ytimg.com/vi/${PODCAST_ID}/hqdefault.jpg`} alt="" loading="lazy" onerror="this.remove()" />
@@ -62,7 +62,7 @@ const show = (k: string) => shown.includes(k);
         <span class="snap-kicker"><Icon name="Play" size={16} /> On TikTok</span>
         <p class="snap-big">200K+</p>
         <h3>people watched me explain how to read an audit report.</h3>
-        <a class="snap-link" href="/videos/">Watch all {videoCount} videos <Icon name="arrow" size={16} sw={2.2} /></a>
+        <a class="snap-link" href="/ledger/#videos">Watch all {videoCount} videos <Icon name="arrow" size={16} sw={2.2} /></a>
       </div>
       <div class="snap-phone" aria-hidden="true"><span>How to read an audit report</span><i><Icon name="Play" size={26} /></i></div>
     </article>
@@ -74,7 +74,7 @@ const show = (k: string) => shown.includes(k);
         <span class="snap-kicker"><Icon name="book" size={16} /> Book notes</span>
         <h3>{books.length} books, and the lessons I took from each.</h3>
         <p>Read through a Chartered Accountant's eyes.</p>
-        <a class="snap-link" href="/book-notes/">Read the notes <Icon name="arrow" size={16} sw={2.2} /></a>
+        <a class="snap-link" href="/ledger/#book-notes">Read the notes <Icon name="arrow" size={16} sw={2.2} /></a>
       </div>
       <div class="snap-fan" aria-hidden="true">
         {books.slice(0, 4).map((b) => <img src={b.data.cover} alt="" loading="lazy" />)}
@@ -105,7 +105,7 @@ const show = (k: string) => shown.includes(k);
       <div class="snap-copy">
         <span class="snap-kicker">My way of working</span>
         <h3 class="snap-bbb"><span>Begin. <Steps n={1} /></span><span>Build. <Steps n={2} /></span><span>Beyond. <Steps n={3} /></span></h3>
-        <a class="snap-link" href="/articles/">Start reading <Icon name="arrow" size={16} sw={2.2} /></a>
+        <a class="snap-link" href="/ledger/">Start reading <Icon name="arrow" size={16} sw={2.2} /></a>
       </div>
     </article>
     )}

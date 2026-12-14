@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { CONTACT } from '../consts';
+
+const groups = [
+  { title: 'Working with me', items: [
+    { q: 'Who do you work with?', a: 'Mostly small and growing businesses in Nepal: owner-run companies, startups and firms that want their books, tax and compliance handled properly. I also help individuals with their personal tax.' },
+    { q: 'Do I need to be in Kathmandu Valley?', a: "No. I'm based in Bhaktapur, but most of the work can be done over WhatsApp, email and video calls, so I can work with businesses anywhere in Nepal." },
+    { q: 'How do we get started?', a: "Send me a message on WhatsApp or through the contact form with a short note about your business and what you need. We'll set up a quick chat, and I'll suggest what makes sense for you." },
+    { q: 'Is the first conversation free?', a: "Yes. The first chat is free and there's no obligation. It's just to understand where your numbers stand today and whether I'm the right fit." },
+    { q: 'How do you charge?', a: "It depends on the size of the business and the work involved. After our first chat I'll share a clear quote, so you know the cost before any work starts." },
+  ]},
+  { title: 'Services', items: [
+    { q: 'Can you handle my bookkeeping every month?', a: "Yes. I can keep your books up to date, reconcile your accounts and send you a short monthly report, so you always know where the business stands." },
+    { q: 'Do you help with VAT, TDS and income tax?', a: 'Yes. I can prepare and file your VAT returns, TDS and advance tax, and annual income tax returns, and plan ahead so there are no surprises at year end.' },
+    { q: 'Can you help register a company or get a PAN/VAT number?', a: 'Yes. I can guide you through company registration with the OCR and PAN/VAT registration with the IRD, and keep your annual filings on track after that.' },
+    { q: 'Will you get my business ready for an audit?', a: 'Yes. I help you prepare your books, schedules and documents so the audit goes smoothly and on time.' },
+  ]},
+  { title: 'Training & speaking', items: [
+    { q: 'Do you run trainings for organisations?', a: 'Yes. I run sessions on personal finance, time management and goal setting for teams, colleges and events. Get in touch with the date, the audience and the topic you have in mind.' },
+    { q: 'Can you speak at our event or podcast?', a: "I'd be glad to hear about it. Send me the details on WhatsApp or through the contact form." },
+  ]},
+];
+---
+<Base title="FAQs" current="FAQs" description="Answers to common questions about working with Badal Babu Bhattarai, Chartered Accountant in Nepal.">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">FAQs</span>
+      <h1>Questions, <span class="hl">answered</span>.</h1>
+      <p>The things people usually ask before we work together. Can't find yours? Just ask me on WhatsApp.</p>
+      <p class="cta" style="margin-top:26px"><a class="btn" href={CONTACT.whatsapp} target="_blank" rel="noopener"><Icon name="WhatsApp" size={16} /> Ask on WhatsApp</a></p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:56px">
+    <div class="wrap faq-wrap">
+      {groups.map((g) => (
+        <div class="faq-group">
+          <h2>{g.title}</h2>
+          {g.items.map((f) => (
+            <details class="faq">
+              <summary>{f.q}<span class="plus" aria-hidden="true"></span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <ContactSection />
+</Base>
