@@ -7,8 +7,7 @@ summary: "Small habits that make people trust you and remember you: lessons thro
 colour: rust
 cover: /images/how-to-talk-to-anyone.jpg
 date: 2026-12-14
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 Have you ever walked into a room full of strangers and wondered who to talk to first? Or sat across from a new client and felt the conversation go flat after five minutes? Well, as a Chartered Accountant, a lot of my work depends on people trusting me with their numbers. And that trust starts with how I talk to them. This book has 92 small techniques for exactly that. Here are the ones that stayed with me, and how I use them in my work.
