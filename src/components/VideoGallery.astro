@@ -20,7 +20,12 @@ const shorts = videos.filter((v) => v.info.vertical).slice(0, limitShort);
   </Empty>
 ) : (
   <>
-    {wide.length > 0 && <div class="videos-wide">{wide.map((v) => <VideoCard {...v} />)}</div>}
+    {wide.length > 0 && (
+      <>
+        <h3 class="videos-sub">Podcasts &amp; conversations</h3>
+        <div class="videos-wide">{wide.map((v) => <VideoCard {...v} />)}</div>
+      </>
+    )}
     {shorts.length > 0 && (
       <>
         {wide.length > 0 && <h3 class="videos-sub">Short videos</h3>}
