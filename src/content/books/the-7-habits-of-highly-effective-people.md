@@ -5,6 +5,7 @@ category: Productivity
 published: 1989
 summary: "Character first, then technique: lessons through a Chartered Accountant's eyes."
 colour: rust
+cover: /images/the-7-habits.jpg
 date: 2026-12-14
 # Draft until reviewed. Set to false to publish.
 draft: true

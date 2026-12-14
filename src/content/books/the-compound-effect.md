@@ -5,6 +5,7 @@ category: Productivity
 published: 2010
 summary: "Small choices, made consistently, add up to big results: lessons through a Chartered Accountant's eyes."
 colour: maroon
+cover: /images/the-compound-effect.jpg
 date: 2026-12-14
 # Draft until reviewed. Set to false to publish.
 draft: true

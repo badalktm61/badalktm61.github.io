@@ -5,6 +5,7 @@ category: Money & behaviour
 published: 2020
 summary: "How to build wealth and stay happy while doing it: lessons through a Chartered Accountant's eyes."
 colour: navy
+cover: /images/the-almanack.jpg
 date: 2026-12-14
 # Draft until reviewed. Set to false to publish.
 draft: true
