@@ -58,4 +58,17 @@ const videos = defineCollection({
   }),
 });
 
-export const collections = { articles, books, videos };
+const testimonials = defineCollection({
+  loader: glob({ pattern: '**/*.{md,yml,yaml}', base: './src/content/testimonials' }),
+  schema: z.object({
+    // Only add quotes you have permission to share.
+    name: z.string(),
+    role: z.string().optional(),
+    quote: z.string(),
+    photo: z.string().optional(),
+    date: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { articles, books, videos, testimonials };

@@ -10,6 +10,8 @@ import Socials from '../components/Socials.astro';
 import VideoGallery from '../components/VideoGallery.astro';
 import CurrentlyReading from '../components/CurrentlyReading.astro';
 import Snapshots from '../components/Snapshots.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { getVideos } from '../lib/content';
 import { YOUTUBE_URL } from '../consts';
 import { getArticles, getBooks, readingTime } from '../lib/content';
@@ -42,7 +44,14 @@ const hasVideos = (await getVideos()).length > 0;
     <div class="wrap"><Snapshots only={['podcast', 'speaking', 'tiktok', 'services']} /></div>
   </section>
 
-  <section class="block" id="journey" style="padding-top:24px">
+  <section class="block" id="help" style="padding-top:24px">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">Work with me</span><h2>How I can help</h2><p class="sub">From clean books to confident decisions. Tap a card to message me on WhatsApp.</p></div><a class="more" href="/about/#services">All services →</a></div>
+      <ServiceCards />
+    </div>
+  </section>
+
+  <section class="block" id="journey" style="padding-top:0">
     <div class="wrap">
       <div class="head"><div><span class="eyebrow">Start here</span><h2>Wherever you are, there's a next step.</h2><p class="sub">Everything on this site is organised around one idea: you begin with the basics, build real skills, then go beyond.</p></div></div>
       <div class="journey">
@@ -101,6 +110,8 @@ const hasVideos = (await getVideos()).length > 0;
       <CurrentlyReading compact />
     </div>
   </section>
+
+  <Testimonials />
 
   <section class="block">
     <div class="wrap">

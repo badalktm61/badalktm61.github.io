@@ -1,0 +1,27 @@
+---
+// Kind words from clients and trainees. Hidden until at least one is published.
+import Icon from './Icon.astro';
+import { getTestimonials } from '../lib/content';
+const items = (await getTestimonials()).slice(0, 6);
+const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+---
+{items.length > 0 && (
+  <section class="block tint" id="testimonials">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">Kind words</span><h2>What people say</h2></div></div>
+      <div class="quotes">
+        {items.map((t) => (
+          <figure class="quote">
+            <span class="qmark"><Icon name="quote" size={26} sw={2.4} /></span>
+            <blockquote>{t.data.quote}</blockquote>
+            <figcaption>
+              {t.data.photo ? <img src={t.data.photo} alt="" width="44" height="44" loading="lazy" /> : <span class="avatar">{initials(t.data.name)}</span>}
+              <span><b>{t.data.name}</b>{t.data.role && <small>{t.data.role}</small>}</span>
+              {t.data.draft && <em class="draft-tag">Sample</em>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

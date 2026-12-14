@@ -1,0 +1,24 @@
+---
+// "How I can help" cards on the homepage. Each card opens WhatsApp with a ready message.
+import Icon from './Icon.astro';
+import { CONTACT } from '../consts';
+
+const services = [
+  { ic: 'ledger', title: 'Bookkeeping & reporting', text: 'Clean books and financial statements you can actually act on.' },
+  { ic: 'calc', title: 'Tax planning & filing', text: 'Pay what you owe, claim what you can, and file on time.' },
+  { ic: 'shield', title: 'Compliance', text: 'Stay on top of IRD, OCR and audit requirements without the stress.' },
+  { ic: 'chart', title: 'Growth advisory', text: 'Use your numbers to plan, price and decide with confidence.' },
+  { ic: 'mic', title: 'Training & speaking', text: 'Sessions on personal finance, time management and goal setting.' },
+];
+const wa = (t: string) => `${CONTACT.whatsapp}?text=${encodeURIComponent(`Hi Badal, I'd like to ask about ${t.toLowerCase()}.`)}`;
+---
+<div class="svc-cards">
+  {services.map((s) => (
+    <a class="svc-card" href={wa(s.title)} target="_blank" rel="noopener">
+      <span class="ic"><Icon name={s.ic} size={24} /></span>
+      <h3>{s.title}</h3>
+      <p>{s.text}</p>
+      <span class="ask"><Icon name="WhatsApp" size={15} />Ask about this</span>
+    </a>
+  ))}
+</div>

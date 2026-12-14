@@ -72,3 +72,20 @@ content:
       - { name: level, label: Level (optional), type: select, options: { values: [Begin, Build, Beyond] } }
       - { name: featured, label: Featured (shown first), type: boolean, default: false }
       - { name: draft, label: Draft (hidden from the live site), type: boolean, default: false }
+
+  - name: testimonials
+    label: Testimonials
+    type: collection
+    path: src/content/testimonials
+    filename: "{fields.name}.md"
+    view:
+      fields: [name, role, draft]
+      primary: name
+      default: { sort: date, order: desc }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: role, label: "Role (e.g. Business owner, Kathmandu)", type: string }
+      - { name: quote, label: Quote, type: text, required: true, description: "Only publish quotes you have permission to share." }
+      - { name: photo, label: Photo (optional), type: image }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: draft, label: Draft (hidden from the live site), type: boolean, default: false }
