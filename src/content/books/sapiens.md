@@ -7,8 +7,7 @@ summary: "How stories, money and trust built the modern world: lessons through a
 colour: rust
 cover: /images/sapiens.jpg
 date: 2026-12-14
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 Ever wondered why you'd hand over your hard-earned money for a piece of paper with a picture on it? Or why millions of strangers trust a company none of them has ever seen? Sapiens answers questions like these by telling the story of our species in one sweep, from small bands of foragers to global markets. It's a history book. But as a Chartered Accountant, I kept finding my own profession in it. Here are the lessons that stayed with me.
