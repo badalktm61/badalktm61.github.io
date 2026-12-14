@@ -1,14 +1,15 @@
 ---
-// A swipeable slideshow of short "snapshots" for the About page.
+// A swipeable slideshow of short "snapshots" that link to each part of the site.
 // Swipe or use the arrows; it moves on by itself unless the visitor prefers reduced motion.
 import Icon from './Icon.astro';
 import Steps from './Steps.astro';
-import { getBooks, getVideos } from '../lib/content';
+import { getArticles, getBooks, getVideos } from '../lib/content';
 
 const books = (await getBooks()).filter((b) => b.data.cover);
 const videoCount = (await getVideos()).length;
+const [latest] = await getArticles();
 const PODCAST_ID = 'Lx-EKYdU0-4';
-const ALL = ['podcast', 'speaking', 'tiktok', 'books', 'services', 'steps'];
+const ALL = ['podcast', 'speaking', 'articles', 'tiktok', 'books', 'services', 'steps'];
 interface Props { only?: string[] }
 const { only } = Astro.props;
 const shown = only ?? ALL;
@@ -36,12 +37,24 @@ const show = (k: string) => shown.includes(k);
         <span class="snap-kicker"><Icon name="mic" size={16} /> Public speaking &amp; training</span>
         <h3>I speak and run trainings on money and personal growth.</h3>
         <ul class="snap-chips"><li>Personal finance</li><li>Time management</li><li>Goal setting</li></ul>
-        <a class="snap-link" href="/about/#contact">Invite me to speak <Icon name="arrow" size={16} sw={2.2} /></a>
+        <a class="snap-link" href="#contact">Invite me to speak <Icon name="arrow" size={16} sw={2.2} /></a>
       </div>
       <div class="snap-mic" aria-hidden="true"><span class="beam"></span><Icon name="mic" size={150} sw={1.2} /></div>
     </article>
     )}
 
+
+    {show('articles') && latest && (
+    <article class="snap snap-article" aria-roledescription="slide">
+      <div class="snap-copy">
+        <span class="snap-kicker"><Icon name="pen" size={16} /> Latest article</span>
+        <h3>{latest.data.title}</h3>
+        <p>{latest.data.description}</p>
+        <a class="snap-link" href={`/articles/${latest.id}/`}>Read the story <Icon name="arrow" size={16} sw={2.2} /></a>
+      </div>
+      {latest.data.image && <a class="snap-cover" href={`/articles/${latest.id}/`} tabindex="-1" aria-hidden="true"><img src={latest.data.image} alt="" loading="lazy" /></a>}
+    </article>
+    )}
 
     {show('tiktok') && (
     <article class="snap snap-purple" aria-roledescription="slide">
@@ -75,7 +88,7 @@ const show = (k: string) => shown.includes(k);
         <span class="snap-kicker"><Icon name="calc" size={16} /> For businesses</span>
         <h3>Clean books, clear taxes, and numbers that help you grow.</h3>
         <p>Financial reporting, tax planning and advisory for businesses in Nepal.</p>
-        <a class="snap-link" href="/about/#services">See my services <Icon name="arrow" size={16} sw={2.2} /></a>
+        <a class="snap-link" href="/services/">See my services <Icon name="arrow" size={16} sw={2.2} /></a>
       </div>
       <div class="snap-ledger" aria-hidden="true">
         <b>Year-end checklist</b>

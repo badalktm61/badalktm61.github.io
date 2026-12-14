@@ -2,15 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Steps from '../components/Steps.astro';
 import Icon from '../components/Icon.astro';
-import Socials from '../components/Socials.astro';
 import Snapshots from '../components/Snapshots.astro';
-import { CONTACT } from '../consts';
+import ContactSection from '../components/ContactSection.astro';
 
-const services = [
-  { ic: 'chart', title: 'Financial Reporting', text: 'Accurate reporting lets you make informed decisions and meet your legal requirements.', items: ['Financial statements', 'Management reports', 'Forecasts & projections'] },
-  { ic: 'calc', title: 'Tax Planning', text: 'Understand and optimise your tax position with the right strategies, deductions and credits.', items: ['Personal & business tax', 'Deductions & credits', 'Compliance support'] },
-  { ic: 'bulb', title: 'Advisory Services', text: 'Tailored, practical solutions and steady guidance from the first conversation to the finish line.', items: ['Business strategy', 'Process improvement', 'Ongoing trusted advice'] },
-];
 ---
 <Base title="About" current="About" description="Badal Babu Bhattarai is a Chartered Accountant in Bhaktapur, Nepal, offering financial reporting, tax planning and advisory services.">
   <section class="about-hero">
@@ -42,56 +36,6 @@ const services = [
     </div>
   </section>
 
-  <section class="block tint" id="services">
-    <div class="wrap">
-      <div class="head"><div><span class="eyebrow">Work with me</span><h2>Services</h2><p class="sub">From day-to-day reporting to long-term strategy, I help you see clearly, stay compliant and plan ahead.</p></div></div>
-      <div class="services">
-        {services.map((s) => (
-          <div class="service"><div class="ic"><Icon name={s.ic} size={24} /></div><h3>{s.title}</h3><p>{s.text}</p><ul>{s.items.map((i) => <li>{i}</li>)}</ul></div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="contact">
-    <div class="wrap">
-      <div class="head"><div><span class="eyebrow">Get in touch</span><h2>Let's talk about your numbers</h2><p class="sub">Have a question or a project in mind? Message me on WhatsApp, or send a message below and I'll get back to you.</p></div></div>
-      <div class="contact">
-        <div>
-          <ul class="details">
-            <li><span class="ic wa"><Icon name="WhatsApp" size={20} /></span><div><small>WhatsApp</small><a href={CONTACT.whatsapp} target="_blank" rel="noopener">Chat on WhatsApp</a></div></li>
-            <li><span class="ic"><Icon name="mail" size={20} /></span><div><small>Email</small><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></div></li>
-            <li><span class="ic"><Icon name="phone" size={20} /></span><div><small>Phone</small><a href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a></div></li>
-            <li><span class="ic"><Icon name="pin" size={20} /></span><div><small>Address</small><address>{CONTACT.address[0]}<br>{CONTACT.address[1]}</address></div></li>
-          </ul>
-          <div style="margin-top:26px"><Socials /></div>
-        </div>
-        <form class="contact-form" id="contact-form">
-          <div class="row2"><label>Your name<input name="name" required autocomplete="name"></label><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label></div>
-          <label>I'm interested in<select name="topic"><option>Financial Reporting</option><option>Tax Planning</option><option>Advisory Services</option><option>Speaking or training</option><option>Something else</option></select></label>
-          <label>Message<textarea name="message" required placeholder="Tell me a little about what you need…"></textarea></label>
-          <div class="cta">
-            <button class="btn" type="submit" data-via="email">Send by email <Icon name="mail" size={16} sw={2} /></button>
-            <button class="btn wa-btn" type="submit" data-via="whatsapp"><Icon name="WhatsApp" size={16} /> Send on WhatsApp</button>
-          </div>
-          <p class="form-note">Your message opens in your email app or WhatsApp, ready to send.</p>
-        </form>
-      </div>
-    </div>
-  </section>
+  <ContactSection />
 </Base>
 
-<script define:vars={{ email: CONTACT.email, wa: CONTACT.whatsapp }}>
-  const form = document.getElementById('contact-form');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const f = new FormData(form);
-    const subject = `${f.get('topic')} enquiry from ${f.get('name')}`;
-    const body = `${f.get('message')}\n\n${f.get('name')}${f.get('phone') ? '\n' + f.get('phone') : ''}`;
-    if (e.submitter && e.submitter.dataset.via === 'whatsapp') {
-      window.open(`${wa}?text=${encodeURIComponent(subject + '\n\n' + body)}`, '_blank', 'noopener');
-    } else {
-      location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    }
-  });
-</script>

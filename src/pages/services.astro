@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Steps from '../components/Steps.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Testimonials from '../components/Testimonials.astro';
+import ContactSection from '../components/ContactSection.astro';
+---
+<Base title="Services" current="Services" description="Bookkeeping, tax, compliance, growth advisory and training from Badal Babu Bhattarai, Chartered Accountant in Nepal.">
+  <section class="page-head svc-head">
+    <div class="wrap">
+      <span class="eyebrow">Work with me</span>
+      <h1>Clean books, clear taxes, and <span class="hl">numbers that help you grow</span>.</h1>
+      <p class="lead">I work with businesses in Nepal on the numbers side of things, so you can focus on running the business. Tap any service to message me on WhatsApp.</p>
+      <p class="cta"><a class="btn" href="#contact">Get in touch <Icon name="arrow" size={16} sw={2.2} /></a></p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:56px">
+    <div class="wrap"><ServiceCards detailed /></div>
+  </section>
+
+  <section class="block tint">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">How we work together</span><h2>Begin. Build. Beyond.</h2></div></div>
+      <div class="values">
+        <div><b>Begin <Steps n={1} /></b><p>A free chat on WhatsApp or a call. We look at where your numbers stand today and what you need.</p></div>
+        <div><b>Build <Steps n={2} /></b><p>I get your books, tax and compliance in order, and set up a routine that keeps them that way.</p></div>
+        <div><b>Beyond <Steps n={3} /></b><p>With clean numbers in hand, we plan budgets, pricing and growth together.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <Testimonials />
+
+  <ContactSection />
+</Base>

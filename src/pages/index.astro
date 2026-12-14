@@ -1,25 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Level from '../components/Level.astro';
 import Icon from '../components/Icon.astro';
-import ArticleArt from '../components/ArticleArt.astro';
-import BookTile from '../components/BookTile.astro';
-import Empty from '../components/Empty.astro';
 import Socials from '../components/Socials.astro';
-import VideoGallery from '../components/VideoGallery.astro';
-import CurrentlyReading from '../components/CurrentlyReading.astro';
 import Snapshots from '../components/Snapshots.astro';
-import ServiceCards from '../components/ServiceCards.astro';
-import Testimonials from '../components/Testimonials.astro';
-import { getVideos } from '../lib/content';
-import { YOUTUBE_URL } from '../consts';
-import { getArticles, getBooks, readingTime } from '../lib/content';
-
-const articles = await getArticles();
-const books = await getBooks();
-const [featured, ...rest] = articles;
-const list = rest.slice(0, 3);
-const hasVideos = (await getVideos()).length > 0;
+import ContactSection from '../components/ContactSection.astro';
 ---
 <Base>
   <section class="hero">
@@ -29,8 +13,8 @@ const hasVideos = (await getVideos()).length > 0;
         <h1>Helping businesses grow through <span class="hl">clear numbers</span>.</h1>
         <p class="lead">Hi, I'm Badal, a Chartered Accountant based in Nepal. I help businesses stay compliant, keep their books clean, sort out their taxes, and use their numbers to grow. And in my free time, I make informative videos and run trainings on personal finance, time management and goal setting.</p>
         <div class="cta">
-          <a class="btn" href="/about/#services">See my services <Icon name="arrow" size={16} sw={2.2} /></a>
-          <a class="btn ghost" href="/about/#contact">Work with me</a>
+          <a class="btn" href="/services/">See my services <Icon name="arrow" size={16} sw={2.2} /></a>
+          <a class="btn ghost" href="#contact">Work with me</a>
         </div>
         <div class="hero-social"><span>Follow along</span><Socials /></div>
       </div>
@@ -39,69 +23,8 @@ const hasVideos = (await getVideos()).length > 0;
   </section>
 
   <section class="block snaps-home">
-    <div class="wrap"><Snapshots only={['podcast', 'speaking', 'tiktok', 'services']} /></div>
+    <div class="wrap"><Snapshots only={['podcast', 'articles', 'books', 'tiktok', 'services', 'speaking']} /></div>
   </section>
 
-  <section class="block" id="help" style="padding-top:24px">
-    <div class="wrap">
-      <div class="head"><div><span class="eyebrow">Work with me</span><h2>How I can help</h2><p class="sub">From clean books to confident decisions. Tap a card to message me on WhatsApp.</p></div><a class="more" href="/about/#services">All services →</a></div>
-      <ServiceCards />
-    </div>
-  </section>
-
-  <section class="block" style="padding-top:0">
-    <div class="wrap">
-      <div class="head"><div><span class="eyebrow">Latest writing</span><h2>Recent articles</h2><p class="sub">Every article is marked <b>Begin</b>, <b>Build</b> or <b>Beyond</b>, so you always know where to start.</p></div>{featured && <a class="more" href="/articles/">All articles →</a>}</div>
-      {featured ? (
-        <div class="articles">
-          <a class="feature" href={`/articles/${featured.id}/`}>
-            <ArticleArt colour={featured.data.colour} image={featured.data.image} />
-            <div class="body"><span class="tag">{featured.data.topic}</span><h3>{featured.data.title}</h3><p>{featured.data.description}</p>
-              <div class="meta"><Level level={featured.data.level} /><span>·</span><span>{readingTime(featured)} min read</span></div></div>
-          </a>
-          <div class="list">
-            {list.map((a) => (
-              <a class="item" href={`/articles/${a.id}/`}>
-                <ArticleArt colour={a.data.colour} image={a.data.image} class="thumb" />
-                <div><span class="tag">{a.data.topic}</span><h4>{a.data.title}</h4><div class="meta"><Level level={a.data.level} /><span>·</span><span>{readingTime(a)} min read</span></div></div>
-              </a>
-            ))}
-          </div>
-        </div>
-      ) : (
-        <Empty title="The first articles are on the way" text="Practical guides on accounting, tax and money are coming soon. Follow along to hear when they're out.">
-          <Socials />
-        </Empty>
-      )}
-    </div>
-  </section>
-
-  <section class="block" id="videos" style="padding-top:0">
-    <div class="wrap">
-      <div class="head"><div><span class="eyebrow">Watch</span><h2>Latest videos</h2><p class="sub">Quick, practical lessons from YouTube and TikTok. Press play to watch right here.</p></div>{hasVideos ? <a class="more" href="/videos/">All videos →</a> : <a class="more" href={YOUTUBE_URL} target="_blank" rel="noopener">YouTube channel ↗</a>}</div>
-      <VideoGallery limitWide={3} limitShort={6} />
-    </div>
-  </section>
-
-  <section class="block tint">
-    <div class="wrap">
-      <div class="head"><div><span class="eyebrow">Beyond · Book notes</span><h2>Books that shaped how I think</h2></div>{books.length > 0 && <a class="more" href="/book-notes/">Browse the library →</a>}</div>
-      {books.length ? (
-        <div class="shelf">{books.slice(0, 6).map((b) => <BookTile entry={b} />)}</div>
-      ) : (
-        <Empty icon="book" title="Book notes coming soon" text="Summaries, key ideas and how I'm applying them, from the books on money, business and life that shaped my thinking." />
-      )}
-      <CurrentlyReading compact />
-    </div>
-  </section>
-
-  <Testimonials />
-
-  <section class="block">
-    <div class="wrap">
-      <div class="hire solo">
-        <div><span class="eyebrow">Work with me</span><h2>Need a Chartered Accountant?</h2><p>I help individuals and businesses with reporting, tax and advice, so you can focus on growing.</p><a class="btn" href="/about/#services">See services <Icon name="arrow" size={16} sw={2.2} /></a></div>
-      </div>
-    </div>
-  </section>
+  <ContactSection />
 </Base>

@@ -1,23 +1,32 @@
 ---
-// "How I can help" cards on the homepage. Each card opens WhatsApp with a ready message.
+// Service cards. Each card opens WhatsApp with a ready message.
+// `detailed` adds what's included, for the Services page.
 import Icon from './Icon.astro';
 import { CONTACT } from '../consts';
 
 const services = [
-  { ic: 'ledger', title: 'Bookkeeping & reporting', text: 'Clean books and financial statements you can actually act on.' },
-  { ic: 'calc', title: 'Tax planning & filing', text: 'Pay what you owe, claim what you can, and file on time.' },
-  { ic: 'shield', title: 'Compliance', text: 'Stay on top of IRD, OCR and audit requirements without the stress.' },
-  { ic: 'chart', title: 'Growth advisory', text: 'Use your numbers to plan, price and decide with confidence.' },
-  { ic: 'mic', title: 'Training & speaking', text: 'Sessions on personal finance, time management and goal setting.' },
+  { ic: 'ledger', title: 'Bookkeeping & reporting', text: 'Clean books and financial statements you can actually act on.',
+    items: ['Bookkeeping and reconciliations', 'Financial statements', 'Monthly management reports'] },
+  { ic: 'calc', title: 'Tax planning & filing', text: 'Pay what you owe, claim what you can, and file on time.',
+    items: ['Income tax and VAT returns', 'TDS and advance tax', 'Tax planning for individuals and businesses'] },
+  { ic: 'shield', title: 'Compliance', text: 'Stay on top of IRD, OCR and audit requirements without the stress.',
+    items: ['Company and PAN/VAT registration', 'OCR annual filings', 'Audit preparation and support'] },
+  { ic: 'chart', title: 'Growth advisory', text: 'Use your numbers to plan, price and decide with confidence.',
+    items: ['Budgets and forecasts', 'Costing and pricing', 'Business process improvement'] },
+  { ic: 'mic', title: 'Training & speaking', text: 'Sessions on personal finance, time management and goal setting.',
+    items: ['Workshops for teams', 'Sessions for students', 'Talks at events and podcasts'] },
 ];
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props;
 const wa = (t: string) => `${CONTACT.whatsapp}?text=${encodeURIComponent(`Hi Badal, I'd like to ask about ${t.toLowerCase()}.`)}`;
 ---
-<div class="svc-cards">
+<div class:list={['svc-cards', { detailed }]}>
   {services.map((s) => (
     <a class="svc-card" href={wa(s.title)} target="_blank" rel="noopener">
       <span class="ic"><Icon name={s.ic} size={24} /></span>
       <h3>{s.title}</h3>
       <p>{s.text}</p>
+      {detailed && <ul>{s.items.map((i) => <li>{i}</li>)}</ul>}
       <span class="ask"><Icon name="WhatsApp" size={15} />Ask about this</span>
     </a>
   ))}
