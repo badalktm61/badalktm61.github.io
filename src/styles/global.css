@@ -628,3 +628,19 @@ footer.site .socials{margin-top:4px}
 .faq[open] .plus{background:var(--yellow)}
 .faq[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .faq p{margin:0 0 22px;color:var(--text);font-size:16px;line-height:1.7;max-width:70ch}
+/* ---------- Assurance ---------- */
+.lvl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lvl-card{display:flex;flex-direction:column;gap:10px;padding:30px;border-radius:var(--r);border:1px solid var(--line);background:#fff;transition:transform .2s,box-shadow .2s}
+.lvl-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(70,40,113,.14);border-color:var(--primary)}
+.lvl-top{display:flex;justify-content:space-between;align-items:center}
+.lvl-card h3{font-size:32px;letter-spacing:-.03em}
+.lvl-card p{margin:0;color:var(--text)}
+.lvl-meta{font-size:14px;font-weight:600;color:var(--muted);margin-top:auto}
+.lvl-go{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--primary)}
+.mats{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.mats a{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:16px 18px;border-radius:14px;background:var(--surface);transition:background .2s}
+.mats a:hover{background:var(--chip);color:var(--primary)}
+.mats b{color:var(--ink);font-weight:600}
+.mats small{grid-column:2;color:var(--muted);font-size:14px}
+.mats svg{grid-row:1/3;grid-column:3}
+@media(max-width:900px){.lvl-grid{grid-template-columns:1fr}.mats a{grid-template-columns:1fr auto}.mats .tag{grid-column:1;justify-self:start}.mats b,.mats small{grid-column:1}.mats svg{grid-row:1/4;grid-column:2}}

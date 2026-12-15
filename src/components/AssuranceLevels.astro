@@ -1,0 +1,16 @@
+---
+import Steps from './Steps.astro';
+import Icon from './Icon.astro';
+import { ASSURANCE_LEVELS } from '../lib/assurance';
+---
+<div class="lvl-grid">
+  {ASSURANCE_LEVELS.map((l) => (
+    <a class="lvl-card" href={`/assurance/${l.slug}/`}>
+      <span class="lvl-top"><span class="eyebrow">{l.stage}</span><Steps n={l.step} /></span>
+      <h3>{l.name}</h3>
+      <p>{l.blurb}</p>
+      <span class="lvl-meta">{l.materials.length ? `${l.materials.length} item${l.materials.length > 1 ? 's' : ''}` : 'Coming soon'}</span>
+      <span class="lvl-go">Open <Icon name="arrow" size={16} sw={2.2} /></span>
+    </a>
+  ))}
+</div>
