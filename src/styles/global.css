@@ -604,7 +604,7 @@ footer.site .socials{margin-top:4px}
 .quote .q-in{margin-left:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#0a66c2;border:1px solid var(--line);flex:none;transition:background .2s}
 .quote .q-in:hover{background:#eef4fb}
 
-/* ---------- CA Classes ---------- */
+/* ---------- Assurance ---------- */
 .lvl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .lvl-card{display:flex;flex-direction:column;gap:10px;padding:30px;border-radius:var(--r);border:1px solid var(--line);background:#fff;transition:transform .2s,box-shadow .2s}
 .lvl-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(70,40,113,.14);border-color:var(--primary)}
@@ -613,10 +613,6 @@ footer.site .socials{margin-top:4px}
 .lvl-card p{margin:0;color:var(--text)}
 .lvl-meta{font-size:14px;font-weight:600;color:var(--muted);margin-top:auto}
 .lvl-go{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--primary)}
-.subj-list{display:grid;gap:22px}
-.subj{padding:30px;border-radius:var(--r);border:1px solid var(--line);background:#fff}
-.subj h2{font-size:28px;margin-bottom:8px}
-.subj>p{color:var(--muted);max-width:60ch}
 .mats{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
 .mats a{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:16px 18px;border-radius:14px;background:var(--surface);transition:background .2s}
 .mats a:hover{background:var(--chip);color:var(--primary)}
