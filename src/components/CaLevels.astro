@@ -1,0 +1,16 @@
+---
+import Steps from './Steps.astro';
+import Icon from './Icon.astro';
+import { CA_LEVELS } from '../lib/ca';
+---
+<div class="lvl-grid">
+  {CA_LEVELS.map((l) => (
+    <a class="lvl-card" href={`/ca-classes/${l.slug}/`}>
+      <span class="lvl-top"><span class="eyebrow">{l.stage}</span><Steps n={l.step} /></span>
+      <h3>{l.name}</h3>
+      <p>{l.blurb}</p>
+      <span class="lvl-meta">{l.subjects.length ? `${l.subjects.length} subject${l.subjects.length > 1 ? 's' : ''}` : 'Coming soon'}</span>
+      <span class="lvl-go">Open <Icon name="arrow" size={16} sw={2.2} /></span>
+    </a>
+  ))}
+</div>
