@@ -30,6 +30,12 @@ export const CA_LEVELS: CaLevel[] = [
             href: '/assurance-foundation-chart-book/',
             note: '9 charts. Read online, expand, or download the PDF.',
           },
+          {
+            label: 'Assurance lectures (ICAN)',
+            kind: 'Video lectures',
+            href: 'https://www.youtube.com/playlist?list=PLTpqr2v_K_oRmCLhkjVS3KRhru_A9SLH2',
+            note: 'Full playlist of 15 lectures on YouTube.',
+          },
         ],
       },
     ],
