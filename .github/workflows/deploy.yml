@@ -4,12 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Rebuild every day so the Goodreads "Currently reading" list stays fresh.
+  # Rebuild every 3 hours: picks up new TikTok videos and keeps the
+  # Goodreads "Currently reading" list fresh.
   schedule:
-    - cron: '17 0 * * *'
+    - cron: '17 */3 * * *'
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -25,6 +26,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Add any new TikTok videos (photo posts are skipped) and save them to the repo.
+      - run: node scripts/tiktok-sync.mjs
+        continue-on-error: true
+      - name: Save new TikTok videos
+        continue-on-error: true
+        run: |
+          if [ -n "$(git status --porcelain src/content/videos)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/content/videos
+            git commit -m "Add new TikTok videos"
+            git pull --rebase -q origin main && git push origin HEAD:main
+          fi
       # Save the original TikTok thumbnails (TikTok's own links expire).
       - run: node scripts/tiktok-thumbs.mjs
         continue-on-error: true
