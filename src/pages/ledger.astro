@@ -8,15 +8,16 @@ import VideoGallery from '../components/VideoGallery.astro';
 import CurrentlyReading from '../components/CurrentlyReading.astro';
 import Empty from '../components/Empty.astro';
 import Socials from '../components/Socials.astro';
-import { getArticles, getBooks, getVideos } from '../lib/content';
+import { getArticles, getBooks, getShowcaseVideos } from '../lib/content';
 import { YOUTUBE_URL, TIKTOK_URL } from '../consts';
 const articles = await getArticles();
 const books = await getBooks();
-const videos = await getVideos();
+const showcase = await getShowcaseVideos();
+const videoCount = showcase.wide.length + showcase.shorts.length;
 const cats = [...new Set(books.map((b) => b.data.category))].sort();
 const tabs = [
   { id: 'articles', label: 'Articles', icon: 'pen', count: articles.length },
-  { id: 'videos', label: 'Videos', icon: 'Play', count: videos.length },
+  { id: 'videos', label: 'Videos', icon: 'Play', count: videoCount },
   { id: 'book-notes', label: 'Book notes', icon: 'book', count: books.length },
 ];
 ---
