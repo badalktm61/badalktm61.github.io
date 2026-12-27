@@ -17,9 +17,11 @@ const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = [
   { label: 'Assurance', href: '/assurance/' },
-  { label: 'Articles', href: '/articles/' },
-  { label: 'Videos', href: '/videos/' },
-  { label: 'Book Notes', href: '/book-notes/' },
+  { label: 'Read & Watch', children: [
+    { label: 'Articles', href: '/articles/' },
+    { label: 'Videos', href: '/videos/' },
+    { label: 'Book Notes', href: '/book-notes/' },
+  ] },
   { label: 'Services', href: '/services/' },
   { label: 'About', href: '/about/' },
 ] as const;
@@ -58,7 +60,19 @@ const nav = [
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <nav class="main" id="nav" aria-label="Main">
-        {nav.map((n) => <a href={n.href} aria-current={n.label === current ? 'page' : undefined}>{n.label}</a>)}
+        {nav.map((n) => 'children' in n ? (
+          <div class="dd">
+            <button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true" data-active={n.children.some((c) => c.label === current) ? 'true' : undefined}>
+              {n.label}
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu">
+              {n.children.map((c) => <a href={c.href} aria-current={c.label === current ? 'page' : undefined}>{c.label}</a>)}
+            </div>
+          </div>
+        ) : (
+          <a href={n.href} aria-current={n.label === current ? 'page' : undefined}>{n.label}</a>
+        ))}
         <a href="/#contact" class="btn">Work with me</a>
       </nav>
     </div>
@@ -88,6 +102,15 @@ const nav = [
     const mb = document.querySelector('.menu-btn');
     const nv = document.getElementById('nav');
     mb?.addEventListener('click', () => mb.setAttribute('aria-expanded', String(nv?.classList.toggle('open'))));
+    const dds = document.querySelectorAll('.dd');
+    const closeDd = (except) => dds.forEach((d) => { if (d !== except) { d.classList.remove('open'); d.querySelector('.dd-btn')?.setAttribute('aria-expanded', 'false'); } });
+    dds.forEach((d) => d.querySelector('.dd-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeDd(d);
+      d.querySelector('.dd-btn')?.setAttribute('aria-expanded', String(d.classList.toggle('open')));
+    }));
+    document.addEventListener('click', () => closeDd());
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDd(); });
   </script>
   <script is:inline>
     // Source links inside articles and book notes open in a new tab.
