@@ -6,8 +6,7 @@ topic: Accounting & Tax
 level: Build
 colour: purple
 image: /images/articles/csr-in-nepal.jpg
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 In this story, we look at Nepal's 1% corporate social responsibility (CSR) rule: who has to pay, where the money goes, and why the government and the private sector are now fighting over it.
