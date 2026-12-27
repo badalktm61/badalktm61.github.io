@@ -6,8 +6,7 @@ topic: Business & Finance
 level: Begin
 colour: purple
 image: /images/articles/history-of-nepal-stock-market.jpg
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 In this story, we look at how Nepal's share market was born, how it grew up, and why it has always followed the companies that came before it.
