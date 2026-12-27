@@ -5,7 +5,7 @@ date: 2026-12-27
 topic: Life & Growth
 level: Begin
 colour: navy
-draft: true
+draft: false
 ---
 
 In this story, we look at 15 Windows shortcuts that help a CA work faster and look more professional, from switching windows and locking the screen to cleaning up an Excel sheet in a few seconds.
