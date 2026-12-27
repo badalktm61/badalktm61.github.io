@@ -6,8 +6,7 @@ topic: Accounting & Tax
 level: Build
 colour: purple
 image: /images/articles/vat-180-day-rule.jpg
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 In this story, we look at Nepal's new 180-day VAT rule, why the government brought it in, and what it means for anyone who buys on credit.
