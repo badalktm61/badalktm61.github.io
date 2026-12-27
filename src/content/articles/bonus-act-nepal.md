@@ -6,8 +6,7 @@ topic: Accounting & Tax
 level: Begin
 colour: purple
 image: /images/articles/bonus-act-nepal.jpg
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 In this story, we look at Nepal's profit bonus rule: where it came from, how the money is shared, what happens to whatever is left over, and how the tax office looks at it.
