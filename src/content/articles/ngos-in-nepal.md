@@ -6,8 +6,7 @@ topic: Business & Finance
 level: Begin
 colour: purple
 image: /images/articles/ngos-in-nepal.jpg
-# Draft until reviewed. Set to false to publish.
-draft: true
+draft: false
 ---
 
 In this story, we look at how NGOs came to Nepal, how they work today, and why the sector is going through its toughest stretch in decades.
