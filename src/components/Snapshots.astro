@@ -7,7 +7,8 @@ import { getArticles, getBooks, getVideos } from '../lib/content';
 
 const books = (await getBooks()).filter((b) => b.data.cover);
 const videoCount = (await getVideos()).length;
-const [latest] = await getArticles();
+// The three most recent articles each get their own slide.
+const recent = (await getArticles()).slice(0, 3);
 const PODCAST_ID = 'Lx-EKYdU0-4';
 const ALL = ['podcast', 'speaking', 'articles', 'tiktok', 'books', 'services', 'steps'];
 interface Props { only?: string[] }
@@ -44,17 +45,17 @@ const show = (k: string) => shown.includes(k);
     )}
 
 
-    {show('articles') && latest && (
+    {show('articles') && recent.map((a, i) => (
     <article class="snap snap-article" aria-roledescription="slide">
       <div class="snap-copy">
-        <span class="snap-kicker"><Icon name="pen" size={16} /> Latest article</span>
-        <h3>{latest.data.title}</h3>
-        <p>{latest.data.description}</p>
-        <a class="snap-link" href={`/articles/${latest.id}/`}>Read the story <Icon name="arrow" size={16} sw={2.2} /></a>
+        <span class="snap-kicker"><Icon name="pen" size={16} /> {i === 0 ? 'Latest article' : 'From the articles'}</span>
+        <h3>{a.data.title}</h3>
+        <p>{a.data.description}</p>
+        <a class="snap-link" href={`/articles/${a.id}/`}>Read the story <Icon name="arrow" size={16} sw={2.2} /></a>
       </div>
-      {latest.data.image && <a class="snap-cover" href={`/articles/${latest.id}/`} tabindex="-1" aria-hidden="true"><img src={latest.data.image} alt="" loading="lazy" /></a>}
+      {a.data.image && <a class="snap-cover" href={`/articles/${a.id}/`} tabindex="-1" aria-hidden="true"><img src={a.data.image} alt="" loading="lazy" /></a>}
     </article>
-    )}
+    ))}
 
     {show('tiktok') && (
     <article class="snap snap-purple" aria-roledescription="slide">
@@ -113,7 +114,7 @@ const show = (k: string) => shown.includes(k);
 
   <div class="snaps-nav">
     <button class="snaps-btn" data-dir="-1" aria-label="Previous slide"><Icon name="back" size={18} sw={2.2} /></button>
-    <div class="snaps-dots">{shown.map(() => 0).map((_, i) => <button aria-label={`Go to slide ${i + 1}`}><i></i></button>)}</div>
+    <div class="snaps-dots">{shown.flatMap((k) => (k === 'articles' ? recent : [k])).map((_, i) => <button aria-label={`Go to slide ${i + 1}`}><i></i></button>)}</div>
     <button class="snaps-btn" data-dir="1" aria-label="Next slide"><Icon name="arrow" size={18} sw={2.2} /></button>
   </div>
 </section>
