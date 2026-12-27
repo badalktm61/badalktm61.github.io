@@ -5,3 +5,6 @@ dist/
 
 # TikTok thumbnails are downloaded at build time
 public/images/videos/
+
+# TikTok view counts are fetched at build time
+src/data/tiktok-views.json
