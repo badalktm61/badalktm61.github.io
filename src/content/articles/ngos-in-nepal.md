@@ -15,19 +15,19 @@ In this story, we look at how NGOs came to Nepal, how they work today, and why t
 
 Walk through any district headquarters in Nepal and you'll find them. Signboards for women's groups, youth clubs, drinking water committees and "development" organisations, sometimes three of them on the same building.
 
-That's no accident. For a country of about 30 million people, Nepal has a lot of NGOs. By the Social Welfare Council's count for 2076/77, more than 51,000 organisations had registered. Later reports put the number closer to 57,500.
+That's no accident. For a country of about 30 million people, Nepal has a lot of NGOs. By the Social Welfare Council's count for 2076/77, [more than 51,000 organisations](https://socialchange.org.np/wp-content/uploads/2024/05/policy-paper-contemporary-landscape-of-ngos-in-nepal-2024-05-07.pdf) had registered. [Later reports](https://www.spotlightnepal.com/2026/01/09/ngo-and-ingo-under-surveillance-commission/) put the number closer to 57,500.
 
-But here's the twist. A 2024 policy paper estimated that only about 15% of them are actually active. And in the last two years, the money that kept many of them going has started to dry up.
+But here's the twist. A [2024 policy paper](https://socialchange.org.np/wp-content/uploads/2024/05/policy-paper-contemporary-landscape-of-ngos-in-nepal-2024-05-07.pdf) estimated that only about 15% of them are actually active. And in the last two years, the money that kept many of them going has started to dry up.
 
 So how did we get here? Let's start at the beginning.
 
 ## #1 Before NGOs, there were guthis
 
-Long before anyone said "non-governmental organisation", Nepal had guthis. These were community trusts, especially in Newar society, that held land and money to run temples, festivals, rest houses and even funerals. In other words, the idea of people pooling resources for a shared cause is very old here.
+Long before anyone said "non-governmental organisation", Nepal had [guthis](https://vin.org.np/history-of-volunteering-in-nepal-tracing-a-legacy/). These were community trusts, especially in Newar society, that held land and money to run temples, festivals, rest houses and even funerals. In other words, the idea of people pooling resources for a shared cause is very old here.
 
 The first modern organisations came in the 1920s and 30s, many tied to the charkha (spinning wheel) movement that spread from India. Sources disagree on which one came first, which tells you how informal things were back then.
 
-Then, in September 1947, a man named Daya Bir Singh Kansakar set up Paropakar. It ran health services, an orphanage and, later, a maternity hospital that still stands in Thapathali. Fun fact: Kansakar is often remembered as the first person in Nepal to openly donate blood to a stranger.
+Then, in September 1947, a man named [Daya Bir Singh Kansakar](https://en.wikipedia.org/wiki/Daya_Bir_Singh_Kansakar) set up Paropakar. It ran health services, an orphanage and, later, a [maternity hospital](https://en.wikipedia.org/wiki/Paropakar_Maternity_and_Women%27s_Hospital) that still stands in Thapathali. Fun fact: Kansakar is often remembered as the first person in Nepal to openly donate blood to a stranger.
 
 ## #2 The Panchayat years: helping, but under watch
 
@@ -43,7 +43,7 @@ Everything changed with the people's movement of 1990. Democracy brought freedom
 
 And then came the money. Foreign donors who had been wary of the Panchayat were happy to fund "civil society". Registering an NGO became a career path, a way to bring a project to your village, and sometimes a side business.
 
-The basic setup from that era still holds. You need at least seven Nepali citizens to register at the District Administration Office. If you want foreign funding, you also have to be affiliated with the SWC, and every foreign-funded project needs its approval.
+The basic setup from that era still holds. You need [at least seven Nepali citizens](https://lawbhandari.com/publication/registration-of-non-governmental-organizations-(ngo)-in-nepal) to register at the District Administration Office. If you want foreign funding, you also have to be affiliated with the SWC, and every foreign-funded project needs its approval.
 
 ## #4 Conflict, earthquake and the "one-door" fight
 
@@ -57,15 +57,15 @@ That argument, about who controls the money, hasn't really gone away since.
 
 Now, for context, here's what the sector looks like at the end of 2026.
 
-The money is shrinking. When the US shut down USAID in 2025, projects worth more than Rs 46 billion were cancelled, by one estimate, affecting around 300 Nepali NGOs. Other reports put the losses even higher. USAID alone had been a large share of development funding, so local field staff, health workers and project teams lost their jobs almost overnight.
+The money is shrinking. When the US shut down USAID in 2025, projects worth more than Rs 46 billion were cancelled, [by one estimate](https://commons-nepal.com/beyond-the-porject-era/), affecting around 300 Nepali NGOs. [Other reports](https://english.nepalnews.com/s/feature/foreign-aid-withdrawal-plunges-ngo-sector-into-crisis/) put the losses even higher. USAID alone had been a large share of development funding, so local field staff, health workers and project teams lost their jobs almost overnight.
 
-At the same time, the SWC reported foreign money for NGOs rising from about Rs 20 billion in 2024/25 to nearly Rs 30 billion in 2025/26. So the picture is uneven: some organisations are struggling, while a smaller group still gets most of the funding.
+At the same time, the SWC [reported foreign money](https://english.nepalnews.com/s/opinion/a-balanced-approach-to-ngo-regulation/) for NGOs rising from about Rs 20 billion in 2024/25 to nearly Rs 30 billion in 2025/26. So the picture is uneven: some organisations are struggling, while a smaller group still gets most of the funding.
 
-Many NGOs also aren't keeping up with paperwork. A January 2026 report found that of the roughly 57,500 registered NGOs, only around 5,800 had renewed their affiliation with the SWC.
+Many NGOs also aren't keeping up with paperwork. A [January 2026 report](https://www.spotlightnepal.com/2026/01/09/ngo-and-ingo-under-surveillance-commission/) found that of the roughly 57,500 registered NGOs, only around 5,800 had renewed their affiliation with the SWC.
 
-And the rules are tightening. Nepal was put on the FATF "grey list" in 2025, which means more scrutiny of where money in non-profits comes from and where it goes. In August 2025, the Home Ministry published a draft bill that would merge the old laws, abolish the SWC and move control to a department under the Home Ministry. The NGO Federation of Nepal called it regressive. As of late 2026, it hasn't become law.
+And the rules are tightening. Nepal was [put on the FATF "grey list"](https://kathmandupost.com/national/2025/02/22/it-s-official-nepal-falls-back-into-fatf-grey-list) in 2025, which means more scrutiny of where money in non-profits comes from and where it goes. In August 2025, the Home Ministry [published a draft bill](https://eusee.hivos.org/alert/draft-ngo-registration-regulation-and-management-bill-raises-concerns-of-shrinking-civic-space-in-nepal/) that would merge the old laws, abolish the SWC and move control to a department under the Home Ministry. The NGO Federation of Nepal called it regressive. As of late 2026, it hasn't become law.
 
-Then, after the Gen Z protests of September 2025, the Karki Commission recommended a stricter one-door approach and limits on NGO work in seven "sensitive" areas, including border management, security and national identity systems.
+Then, after the Gen Z protests of September 2025, the Karki Commission [recommended](https://www.icnl.org/resources/civic-freedom-monitor/nepal) a stricter one-door approach and limits on NGO work in seven "sensitive" areas, including border management, security and national identity systems.
 
 ## #6 The challenges
 
@@ -83,7 +83,7 @@ And the fourth is uncertainty. Nobody yet knows what the final law will look lik
 
 But it isn't all bad news. As it turns out, a crisis is also a good time to rethink how things work.
 
-Local money is one opening. Under the Industrial Enterprises Act, 2076, larger industries have to spend part of their profits on corporate social responsibility (CSR). That's a pool of Nepali funding that well-run NGOs can tap. The Nepali diaspora, now spread across dozens of countries, is another.
+Local money is one opening. Under [section 54 of the Industrial Enterprises Act, 2076](https://nepallaws.com/Laws/industrial-enterprises-act-2076/chapter-9-miscellaneous/section-54-provisions-relating-to-corporate-social-responsibility/), larger industries have to set aside at least 1% of their profits on corporate social responsibility (CSR). That's a pool of Nepali funding that well-run NGOs can tap. The Nepali diaspora, now spread across dozens of countries, is another.
 
 Local governments are another. Since federalism, 753 local governments have their own budgets and plans. NGOs that can deliver services well have a chance to become their partners instead of working around them.
 

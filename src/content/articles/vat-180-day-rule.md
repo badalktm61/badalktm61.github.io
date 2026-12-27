@@ -21,7 +21,7 @@ Now stretch that out. Six months pass. Then a year. The wholesaler keeps calling
 
 That's the loophole the government wants to close.
 
-On 23 Mangsir 2083, the government issued the Finance Ordinance 2083. It amends seven laws, and one of the changes adds a new sub-section, 17(9), to the Value Added Tax Act, 2052. The rule is simple: if you don't pay your supplier within 180 days of the tax invoice, you lose the VAT credit on that bill.
+On 23 Mangsir 2083, the government issued the [Finance Ordinance 2083](https://www.urpca.com.np/our-thinking/finance-ordinance-2083-changes/). It amends seven laws, and one of the changes adds a new sub-section, 17(9), to the Value Added Tax Act, 2052. The rule is simple: if you don't pay your supplier within 180 days of the tax invoice, you lose the VAT credit on that bill.
 
 So yeah, credit purchases just got a deadline.
 
@@ -37,7 +37,7 @@ Going back to our hardware shop: if day 180 passes and the wholesaler still hasn
 
 ## #2 Why the government did this
 
-Reports on the ordinance say the target is buyers who collect invoices, claim the credit, and then delay or simply never pay their suppliers. Some have reportedly done this for years, using the invoice as proof for the deduction while the supplier waited.
+[Reports on the ordinance](https://english.onlinekhabar.com/new-vat-rule-supplier-buyer.html) say the target is buyers who collect invoices, claim the credit, and then delay or simply never pay their suppliers. Some have reportedly done this for years, using the invoice as proof for the deduction while the supplier waited.
 
 Think about what that does to the supplier. They've already paid the VAT to the government on that sale, out of their own pocket, and they still haven't been paid for the goods. So the smaller business ends up funding the bigger one.
 
@@ -59,7 +59,7 @@ Take a business that sells to a government office. Government payments in Nepal 
 
 Or take a genuine dispute. Say the goods arrived damaged, and you're holding back payment until the supplier fixes the problem. Under the rule, the clock keeps ticking anyway.
 
-And here's the part that stings most. From what's been reported, once you lose the credit, it's gone for good. If you pay the supplier on day 200, the law as written doesn't give the credit back. Experts quoted on the ordinance have called this out and suggested Parliament fix it.
+And here's the part that stings most. From what's been reported, once you lose the credit, it's gone for good. If you pay the supplier on day 200, the law as written doesn't give the credit back. [Experts quoted on the ordinance](https://english.onlinekhabar.com/new-vat-rule-supplier-buyer.html) have called this out and suggested Parliament fix it.
 
 Fun fact: India runs a similar 180-day rule under its GST law. The big difference is that India lets you reclaim the credit once you pay. Nepal's version, at least for now, doesn't.
 
