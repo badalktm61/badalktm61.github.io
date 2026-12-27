@@ -7,8 +7,8 @@ import { getArticles, getBooks, getVideos } from '../lib/content';
 
 const books = (await getBooks()).filter((b) => b.data.cover);
 const videoCount = (await getVideos()).length;
-// The three most recent articles each get their own slide.
-const recent = (await getArticles()).slice(0, 3);
+// Only the most recent article gets a slide. Change the 1 to show more.
+const recent = (await getArticles()).slice(0, 1);
 const PODCAST_ID = 'Lx-EKYdU0-4';
 const ALL = ['podcast', 'speaking', 'articles', 'tiktok', 'books', 'services', 'steps'];
 interface Props { only?: string[] }
