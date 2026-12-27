@@ -6,8 +6,9 @@ import Icon from './Icon.astro';
 import Level from './Level.astro';
 import Mark from './Mark.astro';
 import { existsSync } from 'node:fs';
-interface Props { entry: CollectionEntry<'videos'>; info: VideoInfo }
-const { entry, info } = Astro.props;
+interface Props { entry: CollectionEntry<'videos'>; info: VideoInfo; views?: number }
+const { entry, info, views } = Astro.props;
+const viewLabel = views ? `${new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(views)} views` : null;
 const d = entry.data;
 const src = info.platform === 'youtube'
   ? `https://www.youtube-nocookie.com/embed/${info.id}?autoplay=1&rel=0`
@@ -27,6 +28,6 @@ const thumb = info.platform === 'youtube'
   </button>
   <figcaption>
     {thumb && <span class="video-title">{d.title}</span>}
-    <span class="meta">{d.level && <Level level={d.level} />}<a href={d.url} target="_blank" rel="noopener">Watch on {info.platform === 'youtube' ? 'YouTube' : 'TikTok'} ↗</a></span>
+    <span class="meta">{viewLabel && <span class="views">{viewLabel}</span>}{d.level && <Level level={d.level} />}<a href={d.url} target="_blank" rel="noopener">Watch on {info.platform === 'youtube' ? 'YouTube' : 'TikTok'} ↗</a></span>
   </figcaption>
 </figure>

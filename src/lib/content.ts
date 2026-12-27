@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 // Drafts show while running `npm run dev`, never on the live site.
@@ -43,6 +44,24 @@ export function parseVideo(url: string): VideoInfo | null {
     return m ? { platform: 'tiktok', id: m[1], vertical: true } : null;
   }
   return null;
+}
+
+// View counts are saved by scripts/tiktok-thumbs.mjs before each build.
+function tiktokViews(): Record<string, number> {
+  try { return JSON.parse(readFileSync('src/data/tiktok-views.json', 'utf8')); } catch { return {}; }
+}
+export const TOP_TIKTOKS = 5;
+
+// Podcasts and other wide videos, plus only the most-watched TikToks.
+export async function getShowcaseVideos() {
+  const views = tiktokViews();
+  const videos = (await getVideos()).map((v) => ({ ...v, views: v.info.platform === 'tiktok' ? views[v.info.id] : undefined }));
+  const wide = videos.filter((v) => !v.info.vertical);
+  const shorts = videos
+    .filter((v) => v.info.vertical)
+    .sort((a, b) => (b.views ?? -1) - (a.views ?? -1))
+    .slice(0, TOP_TIKTOKS);
+  return { wide, shorts };
 }
 
 export async function getVideos() {
